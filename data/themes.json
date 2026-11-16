@@ -1518,5 +1518,19 @@
       "neon",
       "purple"
     ]
+  },
+  {
+    "id": "120",
+    "name": "F800GS-2014",
+    "category": "Dark Theme",
+    "link": "https://github.com/cielebak/F800GS-2014-omarchy-wallpaper",
+    "author": "cielebak",
+    "screenshot": "themes/f800gs-2014-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "gold",
+      "motorcycle"
+    ]
   }
 ]

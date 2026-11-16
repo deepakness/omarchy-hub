@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 119
+- **Total themes:** 120
 - **Official themes:** 21
-- **Community themes:** 98
-- **Dark themes:** 99
+- **Community themes:** 99
+- **Dark themes:** 100
 - **Light themes:** 20
 
 ## About these themes
@@ -1684,6 +1684,20 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `synthwave`, `neon`, `purple`
 
 **Install:** [View theme repository](https://github.com/angbandz/omarchy-leonida-theme)
+
+---
+
+### 120. F800GS-2014
+
+**Category:** Dark Theme
+
+**Author:** cielebak
+
+<img src="/public/themes/f800gs-2014-1.webp" alt="F800GS-2014" width="450">
+
+**Tags:** `unofficial`, `dark`, `gold`, `motorcycle`
+
+**Install:** [View theme repository](https://github.com/cielebak/F800GS-2014-omarchy-wallpaper)
 
 
 ---
