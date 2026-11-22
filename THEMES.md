@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 120
+- **Total themes:** 121
 - **Official themes:** 21
-- **Community themes:** 99
-- **Dark themes:** 100
+- **Community themes:** 100
+- **Dark themes:** 101
 - **Light themes:** 20
 
 ## About these themes
@@ -1698,6 +1698,20 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `dark`, `gold`, `motorcycle`
 
 **Install:** [View theme repository](https://github.com/cielebak/F800GS-2014-omarchy-wallpaper)
+
+---
+
+### 121. Null
+
+**Category:** Dark Theme
+
+**Author:** mlive1992
+
+<img src="/public/themes/null-1.webp" alt="Null" width="450">
+
+**Tags:** `unofficial`, `dark`, `nothing-os`, `red`
+
+**Install:** [View theme repository](https://github.com/mlive1992/omarchy-null-theme)
 
 
 ---

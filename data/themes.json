@@ -1532,5 +1532,19 @@
       "gold",
       "motorcycle"
     ]
+  },
+  {
+    "id": "121",
+    "name": "Null",
+    "category": "Dark Theme",
+    "link": "https://github.com/mlive1992/omarchy-null-theme",
+    "author": "mlive1992",
+    "screenshot": "themes/null-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "nothing-os",
+      "red"
+    ]
   }
 ]
