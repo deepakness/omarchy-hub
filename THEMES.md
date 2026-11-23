@@ -39,17 +39,17 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 ---
 
-### 2. Osaka Jade
+### 2. Jade Horse
 
 **Category:** Dark Theme
 
 **Author:** Omarchy
 
-<img src="/public/themes/osaka-jade-2.webp" alt="Osaka Jade" width="450">
+<img src="/public/themes/jade-horse-1.webp" alt="Jade Horse" width="450">
 
 **Tags:** `official`, `popular`, `featured`
 
-**Install:** [View theme repository](https://github.com/omacom/omarchy/tree/quattro/themes/osaka-jade)
+**Install:** [View theme repository](https://github.com/omacom/omarchy/tree/quattro/themes/jade-horse)
 
 ---
 
@@ -573,13 +573,13 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
-**Author:** omacom-io
+**Author:** omacom
 
 <img src="/public/themes/synthwave-84-40.webp" alt="Synthwave '84" width="450">
 
 **Tags:** `unofficial`
 
-**Install:** [View theme repository](https://github.com/omacom-io/omarchy-synthwave84-theme/)
+**Install:** [View theme repository](https://github.com/omacom/omarchy-synthwave84-theme)
 
 ---
 
@@ -767,13 +767,13 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
-**Author:** zillamtt
+**Author:** ww5zz
 
 <img src="/public/themes/grudark-1.webp" alt="Grudark" width="450">
 
 **Tags:** `unofficial`, `dark`, `space`
 
-**Install:** [View theme repository](https://github.com/zillamtt/omarchy-grudark)
+**Install:** [View theme repository](https://github.com/ww5zz/omarchy-grudark)
 
 ---
 
@@ -795,13 +795,13 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
-**Author:** zillamtt
+**Author:** ww5zz
 
 <img src="/public/themes/omarchy-green-city-1.webp" alt="Green City" width="450">
 
 **Tags:** `unofficial`, `aether`, `green`
 
-**Install:** [View theme repository](https://github.com/zillamtt/omarchy-green-city)
+**Install:** [View theme repository](https://github.com/ww5zz/omarchy-green-city)
 
 ---
 
@@ -1025,7 +1025,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `light`, `pastel`, `minimal`
 
-**Install:** [View theme repository](https://github.com/mattbbia/pissarro-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/pissarro)
 
 ---
 
@@ -1039,7 +1039,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `dark`, `monochrome`
 
-**Install:** [View theme repository](https://github.com/mattbbia/railroad-visions-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/railroad-visions)
 
 ---
 
@@ -1053,7 +1053,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `light`, `warm-colors`, `minimal`
 
-**Install:** [View theme repository](https://github.com/mattbbia/heritage-palette-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/heritage-palette)
 
 ---
 
@@ -1067,7 +1067,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `light`, `art-theme`, `minimal`
 
-**Install:** [View theme repository](https://github.com/mattbbia/venice-from-above-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/venice-from-above)
 
 ---
 
@@ -1081,7 +1081,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `light`, `art-theme`, `minimal`
 
-**Install:** [View theme repository](https://github.com/mattbbia/bulwer-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/bulwer)
 
 ---
 
@@ -1109,7 +1109,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Tags:** `unofficial`, `dark`, `art-theme`, `monochrome`
 
-**Install:** [View theme repository](https://github.com/mattbbia/stills-in-motion-omarchy)
+**Install:** [View theme repository](https://github.com/mattbbia/stills-in-motion)
 
 ---
 
@@ -1481,13 +1481,13 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
-**Author:** KitsuneSemCalda
+**Author:** KitsuneForgering
 
 <img src="/public/themes/sword-art-1.webp" alt="Sword Art" width="450">
 
 **Tags:** `unofficial`, `dark`, `cyan`, `anime`
 
-**Install:** [View theme repository](https://github.com/KitsuneSemCalda/omarchy-sword-art-theme)
+**Install:** [View theme repository](https://github.com/KitsuneForgering/omarchy-sword-art-theme)
 
 ---
 

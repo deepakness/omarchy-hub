@@ -176,18 +176,6 @@ A two-panel TUI (Terminal User Interface) debloater and optimizer for Omarchy Li
 
 ---
 
-### 16. Grabbar
-
-Window title-strip controls and a minimized-window drawer for Omarchy Quattro, plus a native Hyprland plugin (preview).
-
-**Category:** Tool
-
-**Author:** Greyforge Labs
-
-**Link:** [View resource](https://github.com/GreyforgeLabs/omarchy-grabbar)
-
----
-
 ### 17. Mluva
 
 A GTK4 dictation app for Omarchy with F9 recording, editable rewrites, searchable history and a Quickshell bar widget, using local models or your own provider credentials.

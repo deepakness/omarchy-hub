@@ -112,10 +112,10 @@ A stacking, grouping replacement for Omarchy notifications, with inline reply, s
 **Install:**
 
 ```bash
-omarchy plugin add https://github.com/njpatel/omapager.git --enable
+omarchy plugin add https://github.com/omacom/omapager.git --enable
 ```
 
-**Source:** [View plugin repository](https://github.com/njpatel/omapager)
+**Source:** [View plugin repository](https://github.com/omacom/omapager)
 
 ---
 
@@ -503,9 +503,9 @@ omarchy plugin add https://github.com/crmne/omarchy-mpris.git --enable --yes
 
 ---
 
-### 21. OmaCal
+### 21. Calendar for Omarchy
 
-Adds calendar events, quick add, reminders, and time tracking to the stock clock and calendar, with a HEY backend.
+Omarchy's stock clock and calendar with HEY, Google Calendar and .ics events layered in, plus quick add, reminders and HEY time tracking.
 
 **Kind:** Bar widgets
 
@@ -513,17 +513,17 @@ Adds calendar events, quick add, reminders, and time tracking to the stock clock
 
 **Author:** crmne
 
-<img src="/public/plugins/omacal-1.webp" alt="OmaCal" width="450">
+<img src="/public/plugins/omacal-1.webp" alt="Calendar for Omarchy" width="450">
 
 **Tags:** `calendar`, `hey`, `productivity`
 
 **Install:**
 
 ```bash
-omarchy plugin add https://github.com/crmne/omacal.git --enable
+omarchy plugin add https://github.com/crmne/omarchy-calendar.git --enable
 ```
 
-**Source:** [View plugin repository](https://github.com/crmne/omacal)
+**Source:** [View plugin repository](https://github.com/crmne/omarchy-calendar)
 
 ---
 

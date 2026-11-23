@@ -14,12 +14,12 @@
   },
   {
     "id": "2",
-    "name": "Osaka Jade",
+    "name": "Jade Horse",
     "category": "Dark Theme",
-    "link": "https://github.com/omacom/omarchy/tree/quattro/themes/osaka-jade",
+    "link": "https://github.com/omacom/omarchy/tree/quattro/themes/jade-horse",
     "author": "Omarchy",
     "featured": true,
-    "screenshot": "themes/osaka-jade-2.webp",
+    "screenshot": "themes/jade-horse-1.webp",
     "tags": [
       "official",
       "popular"
@@ -446,8 +446,8 @@
     "id": "40",
     "name": "Synthwave '84",
     "category": "Dark Theme",
-    "link": "https://github.com/omacom-io/omarchy-synthwave84-theme/",
-    "author": "omacom-io",
+    "link": "https://github.com/omacom/omarchy-synthwave84-theme",
+    "author": "omacom",
     "screenshot": "themes/synthwave-84-40.webp",
     "tags": [
       "unofficial"
@@ -614,8 +614,8 @@
     "id": "54",
     "name": "Grudark",
     "category": "Dark Theme",
-    "link": "https://github.com/zillamtt/omarchy-grudark",
-    "author": "zillamtt",
+    "link": "https://github.com/ww5zz/omarchy-grudark",
+    "author": "ww5zz",
     "screenshot": "themes/grudark-1.webp",
     "tags": [
       "unofficial",
@@ -640,8 +640,8 @@
     "id": "56",
     "name": "Green City",
     "category": "Dark Theme",
-    "link": "https://github.com/zillamtt/omarchy-green-city",
-    "author": "zillamtt",
+    "link": "https://github.com/ww5zz/omarchy-green-city",
+    "author": "ww5zz",
     "screenshot": "themes/omarchy-green-city-1.webp",
     "tags": [
       "unofficial",
@@ -861,7 +861,7 @@
     "id": "72",
     "name": "Camille Pissarro",
     "category": "Light Theme",
-    "link": "https://github.com/mattbbia/pissarro-omarchy",
+    "link": "https://github.com/mattbbia/pissarro",
     "author": "mattbbia",
     "screenshot": "themes/camille-pissarro-1.webp",
     "tags": [
@@ -875,7 +875,7 @@
     "id": "73",
     "name": "Railroad Visions",
     "category": "Dark Theme",
-    "link": "https://github.com/mattbbia/railroad-visions-omarchy",
+    "link": "https://github.com/mattbbia/railroad-visions",
     "author": "mattbbia",
     "screenshot": "themes/railroad-visions-1.webp",
     "tags": [
@@ -888,7 +888,7 @@
     "id": "74",
     "name": "Perkins Harnly",
     "category": "Light Theme",
-    "link": "https://github.com/mattbbia/heritage-palette-omarchy",
+    "link": "https://github.com/mattbbia/heritage-palette",
     "author": "mattbbia",
     "screenshot": "themes/perkins-harnly-1.webp",
     "tags": [
@@ -902,7 +902,7 @@
     "id": "75",
     "name": "Venice From Above",
     "category": "Light Theme",
-    "link": "https://github.com/mattbbia/venice-from-above-omarchy",
+    "link": "https://github.com/mattbbia/venice-from-above",
     "author": "mattbbia",
     "screenshot": "themes/venice-from-above-1.webp",
     "tags": [
@@ -916,7 +916,7 @@
     "id": "76",
     "name": "Bulwer Omarchy",
     "category": "Light Theme",
-    "link": "https://github.com/mattbbia/bulwer-omarchy",
+    "link": "https://github.com/mattbbia/bulwer",
     "author": "mattbbia",
     "screenshot": "themes/bulwer-omarchy-1.webp",
     "tags": [
@@ -944,7 +944,7 @@
     "id": "78",
     "name": "Stills in Motion",
     "category": "Dark Theme",
-    "link": "https://github.com/mattbbia/stills-in-motion-omarchy",
+    "link": "https://github.com/mattbbia/stills-in-motion",
     "author": "mattbbia",
     "screenshot": "themes/stills-in-motion-1.webp",
     "tags": [
@@ -1313,8 +1313,8 @@
     "id": "105",
     "name": "Sword Art",
     "category": "Dark Theme",
-    "link": "https://github.com/KitsuneSemCalda/omarchy-sword-art-theme",
-    "author": "KitsuneSemCalda",
+    "link": "https://github.com/KitsuneForgering/omarchy-sword-art-theme",
+    "author": "KitsuneForgering",
     "screenshot": "themes/sword-art-1.webp",
     "tags": [
       "unofficial",

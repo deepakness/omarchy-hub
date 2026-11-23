@@ -54,8 +54,8 @@
     "kind": "bar-widget",
     "category": "Desktop",
     "author": "njpatel",
-    "link": "https://github.com/njpatel/omapager",
-    "install": "omarchy plugin add https://github.com/njpatel/omapager.git --enable",
+    "link": "https://github.com/omacom/omapager",
+    "install": "omarchy plugin add https://github.com/omacom/omapager.git --enable",
     "screenshot": "plugins/omapager-1.webp",
     "tags": [
       "notifications",
@@ -321,13 +321,13 @@
   },
   {
     "id": "21",
-    "name": "OmaCal",
-    "description": "Adds calendar events, quick add, reminders, and time tracking to the stock clock and calendar, with a HEY backend.",
+    "name": "Calendar for Omarchy",
+    "description": "Omarchy's stock clock and calendar with HEY, Google Calendar and .ics events layered in, plus quick add, reminders and HEY time tracking.",
     "kind": "bar-widget",
     "category": "Productivity",
     "author": "crmne",
-    "link": "https://github.com/crmne/omacal",
-    "install": "omarchy plugin add https://github.com/crmne/omacal.git --enable",
+    "link": "https://github.com/crmne/omarchy-calendar",
+    "install": "omarchy plugin add https://github.com/crmne/omarchy-calendar.git --enable",
     "screenshot": "plugins/omacal-1.webp",
     "tags": [
       "calendar",

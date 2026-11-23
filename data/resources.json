@@ -181,19 +181,6 @@
     ]
   },
   {
-    "id": "16",
-    "name": "Grabbar",
-    "description": "Window title-strip controls and a minimized-window drawer for Omarchy Quattro, plus a native Hyprland plugin (preview).",
-    "category": "Tool",
-    "link": "https://github.com/GreyforgeLabs/omarchy-grabbar",
-    "author": "Greyforge Labs",
-    "tags": [
-      "window-management",
-      "hyprland",
-      "quickshell"
-    ]
-  },
-  {
     "id": "17",
     "name": "Mluva",
     "description": "A GTK4 dictation app for Omarchy with F9 recording, editable rewrites, searchable history and a Quickshell bar widget, using local models or your own provider credentials.",
