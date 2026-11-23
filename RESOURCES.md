@@ -222,6 +222,18 @@ A step-by-step guide to giving a desktop agent a first task on an Omarchy spare,
 
 **Link:** [View resource](https://ibara.app/docs/first-task)
 
+---
+
+### 20. Omarchy 4.5 Tutorial From Install to Daily Use
+
+A step-by-step Omarchy 4.5 guide covering the USB drive, BIOS, disk encryption, first boot, shortcuts, apps, themes, updates and snapshots.
+
+**Category:** Article
+
+**Author:** Jim Mendenhall
+
+**Link:** [View resource](https://www.starryhope.com/linux/omarchy-tutorial/)
+
 
 ---
 

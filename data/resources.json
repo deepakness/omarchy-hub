@@ -233,5 +233,19 @@
       "testing",
       "tutorial"
     ]
+  },
+  {
+    "id": "20",
+    "name": "Omarchy 4.5 Tutorial From Install to Daily Use",
+    "description": "A step-by-step Omarchy 4.5 guide covering the USB drive, BIOS, disk encryption, first boot, shortcuts, apps, themes, updates and snapshots.",
+    "category": "Article",
+    "link": "https://www.starryhope.com/linux/omarchy-tutorial/",
+    "author": "Jim Mendenhall",
+    "tags": [
+      "tutorial",
+      "installation",
+      "beginner",
+      "snapshots"
+    ]
   }
 ]
