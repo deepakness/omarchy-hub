@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
@@ -22,9 +22,13 @@ export const metadata: Metadata = {
   },
   description: "Discover themes, setups, plugins, and resources for Omarchy Linux. Community-driven collection of tools and guides.",
   metadataBase: new URL("https://omarchy.deepakness.com"),
+  alternates: {
+    canonical: "/",
+  },
   openGraph: {
     title: "Omarchy Hub - Workstation Setups, Themes, Plugins, and Resources",
     description: "Discover themes, setups, plugins, and resources for Omarchy Linux. Community-driven collection of tools and guides.",
+    url: "/",
     images: [
       {
         url: "/omarchy-setups.png",
@@ -43,10 +47,13 @@ export const metadata: Metadata = {
     images: ["/omarchy-setups.png"],
   },
   icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon.ico",
     apple: "/apple-touch-icon.png",
   },
+};
+
+export const viewport: Viewport = {
+  colorScheme: "dark",
+  themeColor: "#1a1a2e",
 };
 
 export default function RootLayout({
@@ -55,10 +62,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" suppressHydrationWarning>
+    <html lang="en">
       <head>
-        <link rel="icon" href="/favicon.ico" sizes="any" />
-        <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
         <WebSiteJsonLd />
         <OrganizationJsonLd />
       </head>
@@ -78,13 +83,13 @@ export default function RootLayout({
         </a>
         
         <Header />
-        <main id="main-content">
+        <main id="main-content" tabIndex={-1} className="focus:outline-none">
           {children}
         </main>
         <footer className="bg-primary border-t border-secondary py-8 mt-16">
           <div className="container mx-auto px-4 text-center">
             <div className="flex flex-col items-center gap-4">
-              <p className="text-foreground/50 text-sm font-mono">
+              <p className="text-foreground/60 text-sm font-mono">
                 This is an independent community resource and is not officially affiliated with{' '}
                 <a 
                   href="https://omarchy.org" 

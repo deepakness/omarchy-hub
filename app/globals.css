@@ -1,4 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
 @import "tailwindcss";
 
 html {
@@ -15,7 +14,7 @@ html {
   background: var(--blue);
   color: var(--background);
   padding: 12px 24px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-weight: 600;
   text-decoration: none;
   border-radius: 0 0 12px 12px;
@@ -29,6 +28,7 @@ html {
 }
 
 :root {
+  color-scheme: dark;
   --background: #1a1a2e;
   --foreground: #eee;
   --primary: #16213e;
@@ -65,7 +65,7 @@ body {
   color: #1a1a2e;
   border: none;
   padding: 12px 24px;
-  font-family: 'JetBrains Mono', monospace;
+  font-family: var(--font-geist-mono), monospace;
   font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 1px;
@@ -117,3 +117,25 @@ div.pixel-card {
   cursor: default;
 }
 
+
+/* Keep focus visibility explicit for keyboard users. */
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

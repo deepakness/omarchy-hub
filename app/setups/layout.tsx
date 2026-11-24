@@ -3,27 +3,33 @@ import setupsData from "../../data/setups.json";
 import { CollectionPageJsonLd } from "../../components/JsonLd";
 
 const setupCount = setupsData.length;
+const pageTitle = `${setupCount} Omarchy Workstation Setups`;
+const pageDescription = `Browse ${setupCount} beautiful Omarchy workstation setups. Get inspired for your own Linux desktop configuration.`;
 
 export const metadata: Metadata = {
-  title: `${setupCount} Omarchy Workstation Setups`,
-  description: `Browse ${setupCount} beautiful Omarchy workstation setups. Get inspired for your own Linux desktop configuration.`,
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: "/setups",
+  },
   openGraph: {
-    title: `${setupCount} Omarchy Workstation Setups`,
-    description: `Browse ${setupCount} beautiful Omarchy workstation setups. Get inspired for your own Linux desktop configuration.`,
+    title: pageTitle,
+    description: pageDescription,
+    url: "/setups",
     images: [
       {
         url: "/omarchy-setups.png",
         width: 1200,
         height: 630,
-        alt: `${setupCount} Omarchy Workstation Setups`,
+        alt: pageTitle,
       },
     ],
     type: "website",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${setupCount} Omarchy Workstation Setups`,
-    description: `Browse ${setupCount} beautiful Omarchy workstation setups. Get inspired for your own Linux desktop configuration.`,
+    title: pageTitle,
+    description: pageDescription,
     images: ["/omarchy-setups.png"],
   },
 };
@@ -36,8 +42,8 @@ export default function SetupsLayout({
   return (
     <>
       <CollectionPageJsonLd
-        name={`${setupCount} Omarchy Workstation Setups`}
-        description={`Browse ${setupCount} beautiful Omarchy workstation setups. Get inspired for your own Linux desktop configuration.`}
+        name={pageTitle}
+        description={pageDescription}
         url="https://omarchy.deepakness.com/setups"
         numberOfItems={setupCount}
       />
@@ -45,4 +51,3 @@ export default function SetupsLayout({
     </>
   );
 }
-

@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Breadcrumb from '../../components/Breadcrumb';
+import FilterBar from '../../components/FilterBar';
 import PluginCard, { KIND_PLURALS } from '../../components/PluginCard';
 import { isFeatured } from '../../components/featured';
 import pluginsData from '../../data/plugins.json';
@@ -22,6 +23,11 @@ export default function PluginsPage() {
   const kinds = Object.keys(kindCounts).sort(
     (a, b) => kindCounts[b] - kindCounts[a] || a.localeCompare(b)
   );
+  const kindOptions = kinds.map((kind) => ({
+    value: kind,
+    label: KIND_PLURALS[kind] || kind,
+    count: kindCounts[kind],
+  }));
 
   const filteredPlugins = selectedKind
     ? sortedPlugins.filter((plugin) => plugin.kind === selectedKind)
@@ -75,34 +81,13 @@ export default function PluginsPage() {
 
         {/* Kind Filter */}
         {showFilter && (
-          <div className="mb-8">
-            <h2 className="text-xl font-mono text-blue mb-4">Filter by Kind</h2>
-            <div className="flex flex-wrap gap-2">
-              <button
-                onClick={() => setSelectedKind(null)}
-                className={`px-4 py-2 rounded-lg font-mono text-sm border-2 transition-all duration-200 ${
-                  selectedKind === null
-                    ? 'bg-blue text-background border-blue'
-                    : 'bg-secondary text-foreground border-secondary hover:border-blue hover:bg-blue/10'
-                }`}
-              >
-                All Plugins ({sortedPlugins.length})
-              </button>
-              {kinds.map((kind) => (
-                <button
-                  key={kind}
-                  onClick={() => setSelectedKind(kind)}
-                  className={`px-4 py-2 rounded-lg font-mono text-sm border-2 transition-all duration-200 ${
-                    selectedKind === kind
-                      ? 'bg-blue text-background border-blue'
-                      : 'bg-secondary text-foreground border-secondary hover:border-blue hover:bg-blue/10'
-                  }`}
-                >
-                  {KIND_PLURALS[kind] || kind} ({kindCounts[kind]})
-                </button>
-              ))}
-            </div>
-          </div>
+          <FilterBar
+            heading="Filter by Kind"
+            allLabel="All Plugins"
+            options={kindOptions}
+            selected={selectedKind}
+            onSelect={setSelectedKind}
+          />
         )}
 
         {/* Plugins Grid */}

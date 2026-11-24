@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Card from '../../components/Card';
+import FilterBar from '../../components/FilterBar';
 import { isFeatured } from '../../components/featured';
 import Breadcrumb from '../../components/Breadcrumb';
 import setupsData from '../../data/setups.json';
@@ -14,6 +15,11 @@ export default function SetupsPage() {
   const filteredSetups = selectedCategory 
     ? sortedSetups.filter(setup => setup.category === selectedCategory)
     : sortedSetups;
+  const filterOptions = categories.map((category) => ({
+    value: category,
+    label: category,
+    count: setupsData.filter(setup => setup.category === category).length,
+  }));
 
   return (
     <div className="min-h-screen bg-background">
@@ -30,38 +36,13 @@ export default function SetupsPage() {
           </p>
         </div>
 
-        {/* Category Filter */}
-        <div className="mb-8">
-          <h2 className="text-xl font-mono text-blue mb-4">Filter by Category</h2>
-          <div className="flex flex-wrap gap-2">
-            <button
-              onClick={() => setSelectedCategory(null)}
-              className={`px-4 py-2 rounded-lg font-mono text-sm border-2 transition-all duration-200 ${
-                selectedCategory === null
-                  ? 'bg-blue text-background border-blue'
-                  : 'bg-secondary text-foreground border-secondary hover:border-blue hover:bg-blue/10'
-              }`}
-            >
-              All Setups ({setupsData.length})
-            </button>
-            {categories.map((category) => {
-              const count = setupsData.filter(setup => setup.category === category).length;
-              return (
-                <button
-                  key={category}
-                  onClick={() => setSelectedCategory(category)}
-                  className={`px-4 py-2 rounded-lg font-mono text-sm border-2 transition-all duration-200 ${
-                    selectedCategory === category
-                      ? 'bg-blue text-background border-blue'
-                      : 'bg-secondary text-foreground border-secondary hover:border-blue hover:bg-blue/10'
-                  }`}
-                >
-                  {category} ({count})
-                </button>
-              );
-            })}
-          </div>
-        </div>
+        <FilterBar
+          heading="Filter by Category"
+          allLabel="All Setups"
+          options={filterOptions}
+          selected={selectedCategory}
+          onSelect={setSelectedCategory}
+        />
 
         {/* Setups Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -74,7 +55,7 @@ export default function SetupsPage() {
               // but the card must not offer a dead link.
               link={setup.deadLink ? undefined : setup.link}
               screenshot={setup.screenshot}
-              screenshotAlt="Setup Screenshot"
+              screenshotAspect="square"
               device={setup.device}
               category={setup.category}
               tags={setup.tags}

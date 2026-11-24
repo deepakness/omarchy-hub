@@ -1,48 +1,54 @@
 'use client';
 
 import Link from 'next/link';
-import { useState } from 'react';
+import { usePathname } from 'next/navigation';
+import { useEffect, useState } from 'react';
+
+const navItems = [
+  { href: '/setups', label: 'Setups' },
+  { href: '/themes', label: 'Themes' },
+  { href: '/plugins', label: 'Plugins' },
+  { href: '/resources', label: 'Resources' },
+] as const;
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const pathname = usePathname();
+
+  // Escape closes the menu, matching normal disclosure behaviour.
+  useEffect(() => {
+    if (!isMobileMenuOpen) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, [isMobileMenuOpen]);
+
   return (
     <header className="bg-primary border-b border-secondary">
       <div className="container mx-auto px-4 py-4">
         <div className="flex items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center space-x-2">
-            <h1 className="text-2xl font-bold text-green font-mono tracking-wider">
+            <span className="text-2xl font-bold text-green font-mono tracking-wider">
               OMARCHY
-            </h1>
+            </span>
             <span className="text-blue font-mono text-sm">Hub</span>
           </Link>
 
           {/* Navigation */}
           <nav className="hidden md:flex items-center space-x-6">
-            <Link 
-              href="/setups" 
-              className="text-foreground hover:text-blue transition-colors font-mono"
-            >
-              Setups
-            </Link>
-            <Link 
-              href="/themes" 
-              className="text-foreground hover:text-blue transition-colors font-mono"
-            >
-              Themes
-            </Link>
-            <Link 
-              href="/plugins" 
-              className="text-foreground hover:text-blue transition-colors font-mono"
-            >
-              Plugins
-            </Link>
-            <Link 
-              href="/resources" 
-              className="text-foreground hover:text-blue transition-colors font-mono"
-            >
-              Resources
-            </Link>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                className="text-foreground hover:text-blue transition-colors font-mono"
+              >
+                {item.label}
+              </Link>
+            ))}
             <a
               href="https://github.com/deepakness/omarchy-hub"
               target="_blank"
@@ -69,10 +75,12 @@ const Header = () => {
 
           {/* Mobile menu button */}
           <button 
+            type="button"
             className="md:hidden text-foreground hover:text-blue transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-            aria-label="Toggle navigation menu"
+            aria-label={isMobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
             aria-expanded={isMobileMenuOpen}
+            aria-controls="mobile-nav"
           >
             <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
@@ -81,38 +89,29 @@ const Header = () => {
         </div>
 
         {/* Mobile navigation */}
-        {isMobileMenuOpen && (
-          <nav className="md:hidden mt-4 pt-4 border-t border-secondary">
+        <nav
+          id="mobile-nav"
+          hidden={!isMobileMenuOpen}
+          className="md:hidden mt-4 pt-4 border-t border-secondary"
+        >
           <div className="flex flex-col space-y-2">
-            <Link 
-              href="/setups" 
-              className="text-foreground hover:text-blue transition-colors font-mono py-2"
-            >
-              Setups
-            </Link>
-            <Link 
-              href="/themes" 
-              className="text-foreground hover:text-blue transition-colors font-mono py-2"
-            >
-              Themes
-            </Link>
-            <Link 
-              href="/plugins" 
-              className="text-foreground hover:text-blue transition-colors font-mono py-2"
-            >
-              Plugins
-            </Link>
-            <Link 
-              href="/resources" 
-              className="text-foreground hover:text-blue transition-colors font-mono py-2"
-            >
-              Resources
-            </Link>
+            {navItems.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                aria-current={pathname === item.href ? 'page' : undefined}
+                onClick={() => setIsMobileMenuOpen(false)}
+                className="text-foreground hover:text-blue transition-colors font-mono py-2"
+              >
+                {item.label}
+              </Link>
+            ))}
             <a
               href="https://github.com/deepakness/omarchy-hub"
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="text-foreground hover:text-blue transition-colors font-mono py-2 flex items-center gap-2"
+              onClick={() => setIsMobileMenuOpen(false)}
               aria-label="GitHub Repository"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -125,6 +124,7 @@ const Header = () => {
               target="_blank"
               rel="noopener noreferrer nofollow"
               className="text-foreground hover:text-yellow transition-colors font-mono py-2 flex items-center gap-2"
+              onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Support on Buy Me a Coffee"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -134,7 +134,6 @@ const Header = () => {
             </a>
           </div>
         </nav>
-        )}
       </div>
     </header>
   );

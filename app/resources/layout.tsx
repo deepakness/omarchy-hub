@@ -3,19 +3,34 @@ import resourcesData from "../../data/resources.json";
 import { CollectionPageJsonLd } from "../../components/JsonLd";
 
 const resourceCount = resourcesData.length;
+const pageTitle = `${resourceCount} Omarchy Resources - Guides, Documentation, and More`;
+const pageDescription = `Find ${resourceCount} helpful guides, tutorials, and documentation for Omarchy Linux. Community-curated learning resources, tools, and more.`;
 
 export const metadata: Metadata = {
-  title: `${resourceCount} Omarchy Resources - Guides, Documentation, and More`,
-  description: `Find ${resourceCount} helpful guides, tutorials, and documentation for Omarchy Linux. Community-curated learning resources, tools, and more.`,
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: "/resources",
+  },
   openGraph: {
-    title: `${resourceCount} Omarchy Resources - Guides, Documentation, and More`,
-    description: `Find ${resourceCount} helpful guides, tutorials, and documentation for Omarchy Linux. Community-curated learning resources, tools, and more.`,
+    title: pageTitle,
+    description: pageDescription,
+    url: "/resources",
     type: "website",
+    images: [
+      {
+        url: "/omarchy-setups.png",
+        width: 1200,
+        height: 630,
+        alt: `${resourceCount} Omarchy resources`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: `${resourceCount} Omarchy Resources - Guides, Documentation, and More`,
-    description: `Find ${resourceCount} helpful guides, tutorials, and documentation for Omarchy Linux. Community-curated learning resources, tools, and more.`,
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/omarchy-setups.png"],
   },
 };
 
@@ -36,4 +51,3 @@ export default function ResourcesLayout({
     </>
   );
 }
-

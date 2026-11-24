@@ -15,10 +15,13 @@ export default function JsonLd({ type, data }: JsonLdProps) {
     ...data,
   };
 
+  // Escape `<` so a value can never terminate the script element early.
+  const serialized = JSON.stringify(jsonLd).replace(/</g, '\\u003c');
+
   return (
     <script
       type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      dangerouslySetInnerHTML={{ __html: serialized }}
     />
   );
 }

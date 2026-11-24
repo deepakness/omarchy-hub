@@ -1,8 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Globe } from 'lucide-react';
-import { getImageUrl } from './imageUrl';
+import { getImageUrl, getImageSrcSet } from './imageUrl';
 import { tagLabelsFor } from './featured';
 
 // Display names for the plugin kinds declared in a plugin's manifest.json.
@@ -55,14 +55,25 @@ export default function PluginCard({
   // Mirrors Card.tsx: the pin lives in the `featured` field, the badge is derived.
   const tagLabels = tagLabelsFor(tags, featured ?? false);
   const [copied, setCopied] = useState(false);
+  const [copyStatus, setCopyStatus] = useState('');
+  const resetTimer = useRef<number | null>(null);
   const linkProps = {
     href: link,
     target: '_blank',
     rel: 'noopener noreferrer nofollow',
   } as const;
 
+  useEffect(() => {
+    return () => {
+      if (resetTimer.current !== null) {
+        window.clearTimeout(resetTimer.current);
+      }
+    };
+  }, []);
+
   // Plugin screenshots go through the same CDN as theme and setup images.
-  const imageSrc = screenshot ? getImageUrl(screenshot) : null;
+  const imageSrc = screenshot ? getImageUrl(screenshot, 800) : null;
+  const imageSrcSet = screenshot ? getImageSrcSet(screenshot) : undefined;
 
   // Repo link text: drop the scheme so the line stays readable and short.
   const displayUrl = link.replace(/^https?:\/\//, '').replace(/\/$/, '');
@@ -71,9 +82,15 @@ export default function PluginCard({
     try {
       await navigator.clipboard.writeText(install);
       setCopied(true);
-      window.setTimeout(() => setCopied(false), 2000);
+      setCopyStatus('Install command copied to clipboard');
+      if (resetTimer.current !== null) {
+        window.clearTimeout(resetTimer.current);
+      }
+      resetTimer.current = window.setTimeout(() => setCopied(false), 2000);
     } catch {
       // Clipboard access needs a secure context; the command stays selectable.
+      setCopied(false);
+      setCopyStatus('Could not copy; select the command manually');
     }
   };
 
@@ -88,9 +105,12 @@ export default function PluginCard({
           {/* eslint-disable-next-line @next/next/no-img-element -- matches the plain <img> used by Card.tsx */}
           <img
             src={imageSrc}
+            srcSet={imageSrcSet}
+            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
             alt={`${name} plugin screenshot`}
             className="w-full h-full object-contain"
             loading="lazy"
+            decoding="async"
           />
         </a>
       )}
@@ -139,6 +159,9 @@ export default function PluginCard({
             <code className="block font-mono text-xs text-foreground/90 whitespace-pre-wrap break-all">
               {install}
             </code>
+            <span className="sr-only" role="status" aria-live="polite">
+              {copyStatus}
+            </span>
           </div>
 
           <p className="text-xs text-blue font-mono mt-3">by {author}</p>

@@ -1,15 +1,17 @@
 // Image URLs are served through the i0.wp.com (Jetpack/Photon) CDN, the same
 // way theme, setup and plugin screenshots reach the browser.
 
-// Helper function to add i0.wp.com prefix to all image URLs
-export function getImageUrl(screenshot: string): string {
+const CDN_ORIGIN = "https://i0.wp.com";
+const CDN_PREFIX = `${CDN_ORIGIN}/omarchy.deepakness.com/`;
+
+function baseImageUrl(screenshot: string): string {
   // If it's already a full URL
-  if (screenshot.startsWith('http')) {
+  if (screenshot.startsWith("http")) {
     try {
       const url = new URL(screenshot);
       // If it's from our domain, add i0.wp.com prefix
-      if (url.hostname === 'omarchy.deepakness.com') {
-        return `https://i0.wp.com/${url.hostname}${url.pathname}${url.search}${url.hash}`;
+      if (url.hostname === "omarchy.deepakness.com") {
+        return `${CDN_ORIGIN}/${url.hostname}${url.pathname}${url.search}${url.hash}`;
       }
     } catch {
       // Invalid URL, return as is
@@ -18,6 +20,28 @@ export function getImageUrl(screenshot: string): string {
   }
 
   // For relative paths, always add i0.wp.com prefix
-  const path = screenshot.startsWith('/') ? screenshot : `/${screenshot}`;
-  return `https://i0.wp.com/omarchy.deepakness.com${path}`;
+  const path = screenshot.startsWith("/") ? screenshot : `/${screenshot}`;
+  return `${CDN_ORIGIN}/omarchy.deepakness.com${path}`;
+}
+
+// Add the Photon width parameter for our own images. External screenshots are
+// returned untouched because we cannot know whether they support resizing.
+export function getImageUrl(screenshot: string, width?: number): string {
+  const url = baseImageUrl(screenshot);
+  if (!width || !Number.isFinite(width) || width <= 0) return url;
+  if (!url.startsWith(CDN_PREFIX)) return url;
+
+  const resized = new URL(url);
+  resized.searchParams.set("w", String(Math.round(width)));
+  return resized.toString();
+}
+
+// Build a responsive srcset for our own images. Returns undefined for external
+// images so the plain src remains the single source.
+export function getImageSrcSet(
+  screenshot: string,
+  widths: number[] = [400, 600, 800, 1080],
+): string | undefined {
+  if (!baseImageUrl(screenshot).startsWith(CDN_PREFIX)) return undefined;
+  return widths.map((width) => `${getImageUrl(screenshot, width)} ${width}w`).join(", ");
 }

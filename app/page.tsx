@@ -30,6 +30,10 @@ export default function Home() {
   const featuredReleases = releasesData.slice(0, 3);
   const latestRelease = releasesData.find(release => release.isLatest) || releasesData[0];
   const latestVersion = latestRelease?.tag?.replace('v', '') || '0.0.0';
+  const setupsHeading = setupsData.some(isFeatured) ? 'Featured Setups' : 'Latest Setups';
+  const themesHeading = themesData.some(isFeatured) ? 'Featured Themes' : 'Latest Themes';
+  const pluginsHeading = pluginsData.some(isFeatured) ? 'Featured Plugins' : 'Latest Plugins';
+  const resourcesHeading = resourcesData.some(isFeatured) ? 'Featured Resources' : 'Latest Resources';
 
   return (
     <div className="min-h-screen bg-background">
@@ -48,7 +52,7 @@ export default function Home() {
               <div className="text-base text-green mb-2">$ cat README.md</div>
               <div className="text-foreground/80 mb-6">
                 <div className="mb-3">
-                    <div className="text-base">Unofficial community hub for Omarchy — DHH&apos;s beautiful, fun &amp; agentic Linux distribution built on Arch + Hyprland</div>
+                    <h1 className="text-base">Unofficial community hub for Omarchy — DHH&apos;s beautiful, fun &amp; agentic Linux distribution built on Arch + Hyprland</h1>
                 </div>
               </div>
               
@@ -149,7 +153,7 @@ export default function Home() {
         <section id="setups" className="mb-16">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-green font-mono mb-1">Featured Setups</h2>
+              <h2 className="text-2xl font-bold text-green font-mono mb-1">{setupsHeading}</h2>
               <div className="w-12 h-1 bg-green rounded-full"></div>
             </div>
             <NavButton href="/setups">
@@ -166,9 +170,9 @@ export default function Home() {
                 title={setup.name}
                 description={setup.description}
                 category={setup.category}
-                link={setup.link}
+                link={setup.deadLink ? undefined : setup.link}
                 screenshot={setup.screenshot}
-                screenshotAlt="Setup Screenshot"
+                screenshotAspect="square"
                 device={setup.device}
                 tags={setup.tags}
                 featured={isFeatured(setup)}
@@ -182,7 +186,7 @@ export default function Home() {
         <section id="themes" className="mb-16">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-green font-mono mb-1">Featured Themes</h2>
+              <h2 className="text-2xl font-bold text-green font-mono mb-1">{themesHeading}</h2>
               <div className="w-12 h-1 bg-green rounded-full"></div>
             </div>
             <NavButton href="/themes">
@@ -197,13 +201,13 @@ export default function Home() {
               <Card
                 key={theme.id}
                 title={theme.name}
+                description={theme.description}
                 category={theme.category}
                 author={theme.author}
                 tags={theme.tags}
                 featured={isFeatured(theme)}
                 link={theme.link}
                 screenshot={theme.screenshot}
-                screenshotAlt="Theme Screenshot"
               />
             ))}
           </div>
@@ -213,7 +217,7 @@ export default function Home() {
         <section id="plugins" className="mb-16">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-green font-mono mb-1">Featured Plugins</h2>
+              <h2 className="text-2xl font-bold text-green font-mono mb-1">{pluginsHeading}</h2>
               <div className="w-12 h-1 bg-green rounded-full"></div>
             </div>
             <NavButton href="/plugins">
@@ -246,7 +250,7 @@ export default function Home() {
         <section id="resources" className="mb-16">
           <div className="flex items-center justify-between mb-6">
             <div>
-              <h2 className="text-2xl font-bold text-green font-mono mb-1">Featured Resources</h2>
+              <h2 className="text-2xl font-bold text-green font-mono mb-1">{resourcesHeading}</h2>
               <div className="w-12 h-1 bg-green rounded-full"></div>
             </div>
             <NavButton href="/resources">

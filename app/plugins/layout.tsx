@@ -3,19 +3,34 @@ import pluginsData from "../../data/plugins.json";
 import { CollectionPageJsonLd } from "../../components/JsonLd";
 
 const pluginCount = pluginsData.length;
+const pageTitle = `${pluginCount} Omarchy Plugins`;
+const pageDescription = `Discover ${pluginCount} hand-picked shell plugins for Omarchy 4 (Quattro). Bar widgets, panels and overlays, each one installable with a single command.`;
 
 export const metadata: Metadata = {
-  title: `${pluginCount} Omarchy Plugins`,
-  description: `Discover ${pluginCount} hand-picked shell plugins for Omarchy 4 (Quattro). Bar widgets, panels and overlays, each one installable with a single command.`,
+  title: pageTitle,
+  description: pageDescription,
+  alternates: {
+    canonical: "/plugins",
+  },
   openGraph: {
-    title: `${pluginCount} Omarchy Plugins`,
-    description: `Discover ${pluginCount} hand-picked shell plugins for Omarchy 4 (Quattro). Bar widgets, panels and overlays, each one installable with a single command.`,
+    title: pageTitle,
+    description: pageDescription,
+    url: "/plugins",
     type: "website",
+    images: [
+      {
+        url: "/omarchy-setups.png",
+        width: 1200,
+        height: 630,
+        alt: `${pluginCount} Omarchy plugins`,
+      },
+    ],
   },
   twitter: {
-    card: "summary",
-    title: `${pluginCount} Omarchy Plugins`,
-    description: `Discover ${pluginCount} hand-picked shell plugins for Omarchy 4 (Quattro). Bar widgets, panels and overlays, each one installable with a single command.`,
+    card: "summary_large_image",
+    title: pageTitle,
+    description: pageDescription,
+    images: ["/omarchy-setups.png"],
   },
 };
 
@@ -27,7 +42,7 @@ export default function PluginsLayout({
   return (
     <>
       <CollectionPageJsonLd
-        name={`${pluginCount} Omarchy Plugins`}
+        name={pageTitle}
         description={`Discover ${pluginCount} hand-picked shell plugins for Omarchy 4 (Quattro).`}
         url="https://omarchy.deepakness.com/plugins"
         numberOfItems={pluginCount}
