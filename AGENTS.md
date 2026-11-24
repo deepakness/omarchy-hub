@@ -9,7 +9,7 @@ Omarchy Hub is a Next.js site listing community themes, setups, plugins, and res
 3. Add an entry to `data/themes.json` with the next sequential `id`, referencing only the `.webp` file in `screenshot` (e.g. `themes/noir-1.webp`).
 4. Add the new file's hash to `public/themes/.optimization-metadata.json` (content SHA-256 hex, e.g. `"noir-1.webp": "db98afa543e0b97016f27394dcf4a0cdf635253b57c303330983d270a2959b85"`; `optimize-images` adds it automatically, so this step is normally not needed).
 5. Run `npm run generate-docs` — regenerates THEMES.md and README stats.
-6. Verify with `npm run build`.
+6. Verify with `npm run validate && npm run build`.
 7. Commit and push, then close the issue with a short comment linking to the live listing. The site is hosted at `https://omarchy.deepakness.com` (themes live at `https://omarchy.deepakness.com/themes`) — do not link to `omarchy.org`, which is the Omarchy project site, not the hub.
 
 ## Adding a setup (from a tweet)
@@ -18,7 +18,7 @@ Omarchy Hub is a Next.js site listing community themes, setups, plugins, and res
 2. Run `npm run optimize-images` — converts to WebP (1080px max width) and deletes the original; it also updates `public/setups/.optimization-metadata.json`.
 3. Add an entry to `data/setups.json` with the next sequential `id`, referencing only the `.webp` file in `screenshot` (e.g. `setups/setup-111.webp`) and the tweet URL as `link` (find it via `x.com/<user>` profile fetch or the syndication API `https://cdn.syndication.twimg.com/tweet-result?id=<status-id>&token=x`).
 4. Run `npm run generate-docs` — regenerates SETUPS.md and README stats.
-5. Verify with `npm run build`.
+5. Verify with `npm run validate && npm run build`.
 6. Commit and push. Setups live at `https://omarchy.deepakness.com/setups` — do not link to `omarchy.org`.
 
 ## Adding a plugin (from a GitHub issue)
@@ -27,14 +27,14 @@ Omarchy Hub is a Next.js site listing community themes, setups, plugins, and res
 2. Run `npm run optimize-images` — converts to WebP (1080px max width), deletes the original and updates `public/plugins/.optimization-metadata.json`.
 3. Add an entry to `data/plugins.json` with the next sequential `id`, referencing only the `.webp` file in `screenshot` (e.g. `plugins/omapager-1.webp`). Set `install` to the command that actually works: copy it from the plugin's README or the marketplace `installCommand` field, and check it, since monorepo plugins and plugins that need an extra package differ from the plain `omarchy plugin add <repo> --enable` form.
 4. Run `npm run generate-docs` — regenerates PLUGINS.md and README stats.
-5. Verify with `npm run build`.
+5. Verify with `npm run validate && npm run build`.
 6. Commit and push, then close the issue with a short comment linking to the live listing. Plugins live at `https://omarchy.deepakness.com/plugins` — do not link to `omarchy.org`.
 
 ## Adding a resource (from a GitHub issue)
 
 1. Append an entry to `data/resources.json` with the next sequential `id`, a one-line factual `description`, a `category` from the existing vocabulary (Documentation, Article, Discussion, Development, Application, Tool), the canonical URL as `link` (the project repo for apps and tools), the author's display name and 3–4 lowercase hyphenated tags.
 2. Run `npm run generate-docs` — regenerates RESOURCES.md and README stats.
-3. Verify with `npm run build`.
+3. Verify with `npm run validate && npm run build`.
 4. Commit and push, then close the issue with a short comment linking to the live listing. Resources live at `https://omarchy.deepakness.com/resources` — do not link to `omarchy.org`.
 
 `[LINK]` submissions go to `data/links.json` instead: that file is `name` + `url` only, and is reserved for Omarchy's own destinations (site, repo, marketplace, Discord, merch, security, meetups, hardware). Anything with a description, author or category — third-party apps, tools, articles, guides — belongs in `data/resources.json`.
@@ -43,6 +43,8 @@ Omarchy Hub is a Next.js site listing community themes, setups, plugins, and res
 
 - `npm run fetch-releases` — updates `data/releases.json` from GitHub. Run before committing when origin has newer release-sync commits.
 - `npm run generate-docs` — regenerates SETUPS.md, THEMES.md, RESOURCES.md, PLUGINS.md, and README stats.
+- `npm run validate` — checks ids, fields, categories, tags, links, screenshots, image hashes, releases, and README stats; runs automatically before `npm run build`.
+- CI (`.github/workflows/ci.yml`) runs lint, typecheck, validation, the generated-docs check, and build on every push and PR.
 
 ## Conventions
 

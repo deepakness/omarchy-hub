@@ -55,12 +55,13 @@ You can contribute by adding new content to any of these categories:
 **Data Structure:**
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Your Setup Name",
   "description": "Brief one-line description of your setup",
-  "screenshot": "setups/your-setup.jpg",
+  "screenshot": "setups/setup-123.webp",
   "link": "https://your-post-url.com",
   "device": "Hardware details",
+  "category": "Desktop | Laptop | Tablet",
   "tags": ["tag1", "tag2", "tag3"]
 }
 ```
@@ -69,7 +70,7 @@ You can contribute by adding new content to any of these categories:
 
 **Required Information:**
 - Theme name
-- Category (Dark Theme, Light Theme, etc.)
+- Category (Dark Theme or Light Theme)
 - Author name
 - GitHub repository or download link
 - Screenshot/preview image
@@ -83,13 +84,14 @@ You can contribute by adding new content to any of these categories:
 **Data Structure:**
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Theme Name",
-  "category": "Dark Theme",
+  "category": "Dark Theme | Light Theme",
+  "description": "Optional one-line description",
   "link": "https://github.com/your-repo/theme",
   "author": "Your Name",
-  "screenshot": "https://raw.githubusercontent.com/your-repo/screenshot.png",
-  "tags": ["official", "popular", "custom"]
+  "screenshot": "themes/theme-name-123.webp",
+  "tags": ["unofficial", "popular"]
 }
 ```
 
@@ -132,7 +134,7 @@ You can contribute by adding new content to any of these categories:
 **Required Information:**
 - Resource name
 - Brief one-line description
-- Category (Documentation, Article, Tutorial, etc.)
+- Category (Documentation, Article, Discussion, Development, Application, or Tool)
 - Author name
 - Link to the resource
 - Relevant tags
@@ -168,23 +170,25 @@ You can contribute by adding new content to any of these categories:
 ## Image Guidelines
 
 ### For Setup Screenshots
-1. **File Format**: JPG or PNG
-2. **Resolution**: Minimum 1920x1080, prefer 2560x1440 or higher
+1. **File Format**: JPG, PNG or WebP (the pipeline stores WebP)
+2. **Resolution**: Minimum 1920x1080 source; stored at 1080px max width
 3. **File Size**: Under 2MB
-4. **Naming**: Use descriptive names like `setup-username-description.jpg`
-5. **Upload**: Include in your issue or PR with the image file
+4. **Naming**: Copy it into `public/setups/setup-<next-id>.<ext>`
+5. **Upload**: Include it in your issue or PR with the image file
 
 ### For Theme Screenshots
-1. **File Format**: PNG or JPG
-2. **Resolution**: Minimum 1920x1080
+1. **File Format**: PNG, JPG or WebP (the pipeline stores WebP)
+2. **Resolution**: Minimum 1920x1080 source; stored at 1080px max width
 3. **Content**: Show the theme in action (desktop, terminal, applications)
-4. **Hosting**: Can be hosted on GitHub, Imgur, or other reliable CDN
+4. **Naming**: Copy it into `public/themes/<slug>-1.<ext>`
 
 ### For Plugin Screenshots
 1. **File Format**: PNG, JPG or WebP
-2. **Resolution**: 1600x900 or higher
+2. **Resolution**: 1600x900 or higher source; stored at 1080px max width
 3. **Content**: Show the plugin running on an Omarchy desktop
-4. **Note**: Screenshots are copied into `public/plugins/` as `<slug>-1.webp` and optimized with `npm run optimize-images`
+4. **Naming**: Copy it into `public/plugins/<slug>-1.<ext>`
+
+Run `npm run optimize-images` after adding any screenshot. It converts each file to WebP (1080px max width), removes the original, updates the content hashes, and makes the `.webp` filename the one to reference in `data/*.json`.
 
 ## Review Process
 
@@ -192,6 +196,17 @@ You can contribute by adding new content to any of these categories:
 2. **Pull Requests**: We review PRs within 24 hours
 3. **Content Quality**: We ensure all submissions meet our guidelines
 4. **Approval**: Approved content is added to the website within 24 hours
+
+## Before Opening a Pull Request
+
+```bash
+npm run optimize-images   # convert new screenshots to WebP
+npm run generate-docs     # refresh SETUPS/THEMES/PLUGINS/RESOURCES and README stats
+npm run validate          # ids, fields, categories, tags, links, images, hashes
+npm run build             # validate + production build
+```
+
+CI repeats lint, typecheck, validation, the generated-docs check, and the build.
 
 ## Code of Conduct
 

@@ -26,12 +26,18 @@ body:
     validations:
       required: true
 
-  - type: input
+  - type: dropdown
     id: resource-category
     attributes:
       label: Resource Category
       description: What type of resource is this?
-      placeholder: "e.g., Documentation, Article, Tutorial, Video, Discussion, Community, Tool"
+      options:
+        - Documentation
+        - Article
+        - Discussion
+        - Development
+        - Application
+        - Tool
     validations:
       required: true
 

@@ -44,12 +44,15 @@ body:
     validations:
       required: true
 
-  - type: input
+  - type: dropdown
     id: category
     attributes:
       label: Category
       description: What type of setup is this?
-      placeholder: "e.g., Desktop, Laptop"
+      options:
+        - Desktop
+        - Laptop
+        - Tablet
     validations:
       required: true
 

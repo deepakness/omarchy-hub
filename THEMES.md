@@ -1119,7 +1119,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Author:** mattbbia
 
-<img src="/public/themes/lakes-and-light-1.webp" alt="Lakes & Light" width="450">
+<img src="/public/themes/lakes-and-light-1.webp" alt="Lakes &amp; Light" width="450">
 
 **Tags:** `unofficial`, `light`, `art-theme`, `landscapes`
 
@@ -1133,7 +1133,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Author:** mattbbia
 
-<img src="/public/themes/fire-and-shadow-1.webp" alt="Fire & Shadow" width="450">
+<img src="/public/themes/fire-and-shadow-1.webp" alt="Fire &amp; Shadow" width="450">
 
 **Tags:** `unofficial`, `dark`, `dramatic`, `mystic`
 
@@ -1271,6 +1271,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
+**Description:** Deep navy backgrounds with soft violet accents for a calm, ethereal desktop
+
 **Author:** Omarchy
 
 <img src="/public/themes/ethereal-1.webp" alt="Ethereal" width="450">
@@ -1284,6 +1286,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 ### 91. Hackerman
 
 **Category:** Dark Theme
+
+**Description:** Green-on-dark terminal aesthetic straight out of a hacker movie
 
 **Author:** Omarchy
 
@@ -1299,6 +1303,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
+**Description:** Near-black backgrounds with warm dusty-rose accents inspired by the horizon at dusk
+
 **Author:** Omarchy
 
 <img src="/public/themes/last-horizon-1.webp" alt="Last Horizon" width="450">
@@ -1312,6 +1318,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 ### 93. Lumon
 
 **Category:** Dark Theme
+
+**Description:** Cold blue-grey palette inspired by Lumon Industries from Severance
 
 **Author:** Omarchy
 
@@ -1327,6 +1335,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Light Theme
 
+**Description:** Clean light theme with vivid blue accents
+
 **Author:** Omarchy
 
 <img src="/public/themes/lupine-1.webp" alt="Lupine" width="450">
@@ -1340,6 +1350,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 ### 95. Miasma
 
 **Category:** Dark Theme
+
+**Description:** Mossy olive-green accents over warm charcoal backgrounds
 
 **Author:** Omarchy
 
@@ -1355,6 +1367,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
+**Description:** Amber-on-navy retro terminal look straight out of 1982
+
 **Author:** Omarchy
 
 <img src="/public/themes/retro-82-1.webp" alt="Retro 82" width="450">
@@ -1368,6 +1382,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 ### 97. Solitude
 
 **Category:** Dark Theme
+
+**Description:** Muted grey-blue tones for a quiet, focused workspace
 
 **Author:** Omarchy
 
@@ -1383,6 +1399,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 
 **Category:** Dark Theme
 
+**Description:** True black backgrounds with minimal grey accents
+
 **Author:** Omarchy
 
 <img src="/public/themes/vantablack-1.webp" alt="Vantablack" width="450">
@@ -1396,6 +1414,8 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 ### 99. White
 
 **Category:** Light Theme
+
+**Description:** Pure monochrome white and black light theme
 
 **Author:** Omarchy
 

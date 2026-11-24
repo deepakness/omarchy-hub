@@ -17,12 +17,14 @@ body:
     validations:
       required: true
 
-  - type: input
+  - type: dropdown
     id: theme-category
     attributes:
       label: Theme Category
       description: What type of theme is this?
-      placeholder: "e.g., Dark Theme, Light Theme, High Contrast, Colorful, Minimal"
+      options:
+        - Dark Theme
+        - Light Theme
     validations:
       required: true
 

@@ -20,6 +20,8 @@ Currently, omarchy-hub showcases **114 workstation setups**, **122 beautiful the
 ```
 ├── app/                    # Next.js App Router pages
 │   ├── layout.tsx          # Root layout component
+│   ├── manifest.ts         # Web app manifest
+│   ├── not-found.tsx       # Custom 404 page
 │   ├── page.tsx            # Homepage with featured content
 │   ├── themes/             # Themes section
 │   │   ├── layout.tsx      # Themes layout
@@ -38,12 +40,13 @@ Currently, omarchy-hub showcases **114 workstation setups**, **122 beautiful the
 │   ├── setups.json         # Setups data
 │   ├── resources.json      # Resources data
 │   ├── plugins.json        # Plugins data
-│   ├── releases.json       # Omarchy releases, scrapes automatically
+│   ├── releases.json       # Omarchy releases, refreshed by fetch-releases
 │   └── links.json          # Links data
 ├── scripts/                # Automation scripts
-│   ├── generate-docs.js    # Generate documentation from JSON data
 │   ├── fetch-releases.js   # Fetch latest Omarchy releases
-│   └── optimize-images.js  # Optimize setup, theme and plugin images
+│   ├── generate-docs.js    # Generate documentation from JSON data
+│   ├── optimize-images.js  # Optimize setup, theme and plugin images
+│   └── validate-data.js    # Validate data, images, hashes, and README stats
 ├── public/                 # Static assets
 │   ├── setups/             # Setup screenshots
 │   ├── themes/             # Theme screenshots
@@ -84,34 +87,39 @@ We welcome contributions from the community! There are several ways to contribut
 **Setups** (`data/setups.json`):
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Setup Name",
   "description": "Brief one-line description of your setup",
-  "screenshot": "setups/setup-image.jpg",
+  "screenshot": "setups/setup-123.webp",
   "link": "https://social-post-url.com",
   "device": "Hardware details",
-  "category": "Desktop",
+  "category": "Desktop | Laptop | Tablet",
   "tags": ["tag1", "tag2"]
 }
 ```
 
+Setups whose source post is gone keep the URL for provenance and set `"deadLink": true`; the card then renders without a link.
+
 **Themes** (`data/themes.json`):
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Theme Name",
   "category": "Dark Theme | Light Theme",
+  "description": "Optional one-line description",
   "link": "https://github.com/username/theme",
   "author": "Author Name",
-  "screenshot": "https://screenshot-url.com",
-  "tags": ["official", "popular"]
+  "screenshot": "themes/theme-name-1.webp",
+  "tags": ["unofficial", "popular"]
 }
 ```
+
+`"featured": true` pins an entry to the top of the homepage strip; the `#featured` badge is derived from that field, so do not add a `featured` tag. If a theme's upstream repository is gone, omit `link` rather than adding a dead URL.
 
 **Plugins** (`data/plugins.json`):
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Plugin Name",
   "description": "Brief one-line description of the plugin",
   "kind": "bar-widget | panel | overlay | menu | service | bar | suite",
@@ -127,10 +135,10 @@ We welcome contributions from the community! There are several ways to contribut
 **Resources** (`data/resources.json`):
 ```json
 {
-  "id": "unique-id",
+  "id": "123",
   "name": "Resource Name",
   "description": "Brief one-line description of the resource",
-  "category": "Documentation | Article | Discussion | Video | Tool",
+  "category": "Documentation | Article | Discussion | Development | Application | Tool",
   "link": "https://resource-url.com",
   "author": "Author Name",
   "tags": ["guide", "tutorial"]
@@ -144,6 +152,18 @@ We welcome contributions from the community! There are several ways to contribut
   "url": "https://link-url.com"
 }
 ```
+
+`links.json` is reserved for Omarchy's own destinations (site, repository, marketplace, community, merchandise, security, meetups, hardware). Third-party apps, tools, articles, and guides belong in `resources.json`.
+
+### ✅ Checks before submitting
+
+```bash
+npm run validate       # ids, fields, categories, tags, links, images, hashes
+npm run generate-docs  # refresh SETUPS/THEMES/PLUGINS/RESOURCES and README stats
+npm run build          # runs validate, then production build
+```
+
+CI runs the same checks and fails if generated docs are out of date.
 
 ### 📖 Detailed guidelines
 

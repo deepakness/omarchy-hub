@@ -6,6 +6,7 @@ import { fileURLToPath } from 'url';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
+const FETCH_TIMEOUT_MS = 20_000;
 
 /**
  * Fetches GitHub releases data by scraping the releases page
@@ -15,11 +16,13 @@ async function fetchReleases() {
   try {
     console.log('Fetching Omarchy releases from GitHub...');
     
-    // Fetch the releases page
+    // Fetch the releases page. The timeout keeps `predev` from hanging when
+    // GitHub is slow or unreachable.
     const response = await fetch('https://github.com/omacom/omarchy/releases', {
       headers: {
         'User-Agent': 'Mozilla/5.0 (compatible; OmarchyHub/1.0; +https://github.com/deepakness/omarchy-hub)'
-      }
+      },
+      signal: AbortSignal.timeout(FETCH_TIMEOUT_MS),
     });
     
     if (!response.ok) {
@@ -148,19 +151,59 @@ function parseReleasesFromHTML(html) {
     });
   }
   
-  // Sort by version (newest first) as safety
-  releases.sort((a, b) => {
-    const aVersion = a.tag.replace(/^v/, '').split('.').map(Number);
-    const bVersion = b.tag.replace(/^v/, '').split('.').map(Number);
-    for (let i = 0; i < Math.max(aVersion.length, bVersion.length); i++) {
-      const aNum = aVersion[i] || 0;
-      const bNum = bVersion[i] || 0;
-      if (aNum !== bNum) return bNum - aNum;
-    }
-    return 0;
-  });
+  // Sort by version (newest first) as safety. This handles prerelease tags
+  // such as v4.5.0-rc3, which the old numeric-only comparator treated as NaN.
+  releases.sort((a, b) => compareVersions(b.tag, a.tag));
   
   return releases.slice(0, 10); // Limit to 10 most recent
+}
+
+function parseVersion(tag) {
+  const match = /^v?(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?/.exec(tag);
+  if (!match) return null;
+  return {
+    core: [Number(match[1]), Number(match[2]), Number(match[3])],
+    prerelease: match[4] ? match[4].split('.') : [],
+  };
+}
+
+function compareVersions(a, b) {
+  const left = parseVersion(a);
+  const right = parseVersion(b);
+  if (!left || !right) return a.localeCompare(b);
+
+  for (let i = 0; i < 3; i++) {
+    if (left.core[i] !== right.core[i]) return left.core[i] - right.core[i];
+  }
+
+  // A final release sorts after its prereleases.
+  if (left.prerelease.length === 0 && right.prerelease.length > 0) return 1;
+  if (right.prerelease.length === 0 && left.prerelease.length > 0) return -1;
+
+  for (let i = 0; i < Math.max(left.prerelease.length, right.prerelease.length); i++) {
+    const leftPart = left.prerelease[i];
+    const rightPart = right.prerelease[i];
+
+    if (leftPart === undefined) return -1;
+    if (rightPart === undefined) return 1;
+
+    const leftIsNumber = /^\d+$/.test(leftPart);
+    const rightIsNumber = /^\d+$/.test(rightPart);
+
+    if (leftIsNumber && rightIsNumber) {
+      const difference = Number(leftPart) - Number(rightPart);
+      if (difference !== 0) return difference;
+    } else if (leftIsNumber) {
+      return -1;
+    } else if (rightIsNumber) {
+      return 1;
+    } else {
+      const difference = leftPart.localeCompare(rightPart);
+      if (difference !== 0) return difference;
+    }
+  }
+
+  return 0;
 }
 
 /**
@@ -174,8 +217,16 @@ function extractDescription(changelog) {
     .replace(/\s+/g, ' ')
     .trim();
 
-  // Skip leading "Omarchy x.y.z" title if present
-  cleanText = cleanText.replace(/^Omarchy\s+v?\d+(?:\.\d+)*\s*/i, '').trim();
+  // Skip a leading "Omarchy x.y.z" title, but keep it when it is part of a
+  // parenthetical title such as "Omarchy 4.5 (aka Quattro RS!)", which reads
+  // better as the opening of the card description.
+  const titleMatch = cleanText.match(/^Omarchy\s+v?\d+(?:\.\d+)*\s*/i);
+  if (titleMatch) {
+    const remainder = cleanText.slice(titleMatch[0].length);
+    if (!remainder.startsWith('(')) {
+      cleanText = remainder.trim();
+    }
+  }
   
   // Prefer content after the install blurb if present
   const afterIso = cleanText.match(/SHA256:\s*[a-f0-9]+\s*(.*)/i);
@@ -195,8 +246,13 @@ function extractDescription(changelog) {
   return cut.trim() + '...';
 }
 
-// Run if called directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run if called directly. Comparing resolved paths also works when the project
+// path contains spaces or URL-encoded characters.
+const isDirectRun =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (isDirectRun) {
   fetchReleases().then(() => {
     process.exit(0);
   }).catch((error) => {
@@ -205,4 +261,4 @@ if (import.meta.url === `file://${process.argv[1]}`) {
   });
 }
 
-export { fetchReleases };
+export { fetchReleases, parseReleasesFromHTML, compareVersions };

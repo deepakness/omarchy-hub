@@ -5,7 +5,7 @@
     "publishedAt": "2026-11-05T05:36:53Z",
     "isLatest": true,
     "changelog": "Omarchy 4.5 (aka Quattro RS!) is the first big feature release since Quattro , and it’s a whopper: over 740 pull requests merged from more than 180 contributors in just twelve weeks. It now offers a traditional desktop mode next to the tiling default. You can install it natively on a M1/M2/M3/Neo MacBooks. And it speaks 50 languages. And a gazillion other features, fixes, and improvements. Release notes: https://omarchy.org/news/2026/11/omarchy-4-5/",
-    "description": "(aka Quattro RS!) is the first big feature release since Quattro , and it’s a whopper: over 740 pull requests merged fro..."
+    "description": "Omarchy 4.5 (aka Quattro RS!) is the first big feature release since Quattro , and it’s a whopper: over 740 pull request..."
   },
   {
     "tag": "v4.5.0-rc3",

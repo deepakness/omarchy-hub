@@ -15,8 +15,19 @@ const __dirname = path.dirname(__filename);
 // The site derives its `#featured` badge from the `featured` field rather than a
 // tag, so the generated docs mirror that and stay in step with the cards.
 function entryTags(entry) {
-  // Mirrors tagLabelsFor() in components/featured.ts, including the dedupe.
-  return [...new Set([...(entry.tags || []), ...(entry.featured ? ['featured'] : [])])];
+  // Mirrors tagLabelsFor() in components/featured.ts, including the strict
+  // boolean check and the dedupe.
+  return [...new Set([...(entry.tags || []), ...(entry.featured === true ? ['featured'] : [])])];
+}
+
+// Keep generated HTML safe if a submitted name contains markup characters.
+function escapeHtml(value) {
+  return String(value).replace(/[&<>"]/g, (character) => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+  })[character]);
 }
 
 function generateSetupsMarkdown() {
@@ -25,18 +36,20 @@ function generateSetupsMarkdown() {
     const setupsPath = path.join(__dirname, '..', 'data', 'setups.json');
     const setupsData = JSON.parse(fs.readFileSync(setupsPath, 'utf8'));
     
-    // Count setups by category for stats
-    const categoryStats = {
-      'Desktop': 0,
-      'Laptop': 0,
-      'Tablet': 0
-    };
-    
+    // Count setups by category for stats. Unknown categories are included
+    // rather than silently omitted from the generated totals.
+    const categoryStats = {};
     setupsData.forEach(setup => {
-      if (categoryStats[setup.category] !== undefined) {
-        categoryStats[setup.category]++;
-      }
+      categoryStats[setup.category] = (categoryStats[setup.category] || 0) + 1;
     });
+    const knownCategories = ['Desktop', 'Laptop', 'Tablet'];
+    const categories = [
+      ...knownCategories.filter((category) => categoryStats[category] !== undefined),
+      ...Object.keys(categoryStats).filter((category) => !knownCategories.includes(category)).sort(),
+    ];
+    const categoryLines = categories
+      .map((category) => `- **${category} setups:** ${categoryStats[category]}`)
+      .join('\n');
 
     // Start building markdown content
     let markdown = `# Cool Omarchy workstation setups
@@ -48,9 +61,7 @@ Welcome to the Omarchy community showcase! This page features amazing workstatio
 ## Statistics
 
 - **Total setups:** ${setupsData.length}
-- **Desktop setups:** ${categoryStats.Desktop}
-- **Laptop setups:** ${categoryStats.Laptop}
-- **Tablet setups:** ${categoryStats.Tablet}
+${categoryLines}
 
 ## About these setups
 
@@ -79,7 +90,7 @@ These setups represent real-world installations of Omarchy Linux, showcasing:
       // Add screenshot if available - fix image path and size
       if (setup.screenshot) {
         // Use HTML img tag with width control for smaller images
-        markdown += `<img src="/public/${setup.screenshot}" alt="${setup.name}" width="450">\n\n`;
+        markdown += `<img src="/public/${setup.screenshot}" alt="${escapeHtml(setup.name)}" width="450">\n\n`;
       }
       
       // Add tags
@@ -173,6 +184,11 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
       
       // Add category
       markdown += `**Category:** ${theme.category}\n\n`;
+
+      // Add description when the entry has one
+      if (theme.description) {
+        markdown += `**Description:** ${theme.description}\n\n`;
+      }
       
       // Add author
       markdown += `**Author:** ${theme.author}\n\n`;
@@ -183,7 +199,7 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
         const imageSrc = theme.screenshot.startsWith('http') 
           ? theme.screenshot 
           : `/public/${theme.screenshot}`;
-        markdown += `<img src="${imageSrc}" alt="${theme.name}" width="450">\n\n`;
+        markdown += `<img src="${imageSrc}" alt="${escapeHtml(theme.name)}" width="450">\n\n`;
       }
       
       // Add tags
@@ -352,7 +368,7 @@ Plugins run unsandboxed with your user permissions, so read the source before yo
         const imageSrc = plugin.screenshot.startsWith('http')
           ? plugin.screenshot
           : `/public/${plugin.screenshot}`;
-        markdown += `<img src="${imageSrc}" alt="${plugin.name}" width="450">\n\n`;
+        markdown += `<img src="${imageSrc}" alt="${escapeHtml(plugin.name)}" width="450">\n\n`;
       }
 
       // Add tags

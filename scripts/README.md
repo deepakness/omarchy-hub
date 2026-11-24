@@ -11,9 +11,9 @@ Automatically fetches the latest Omarchy releases from the GitHub releases page 
 - Scrapes the GitHub releases page without using the API
 - Extracts release tags, URLs, and metadata
 - Identifies the latest release
-- Sorts releases by version (newest first)
+- Sorts releases by version (newest first, including prereleases)
 - Limits to 10 most recent releases
-- Includes fallback handling for network issues
+- Times out after 20 seconds and keeps the existing file on network or parse failures
 
 ### Usage
 
@@ -21,9 +21,11 @@ Automatically fetches the latest Omarchy releases from the GitHub releases page 
 # Run manually
 npm run fetch-releases
 
-# Automatically runs before build
-npm run build
+# Runs automatically before npm run dev (predev)
+npm run dev
 ```
+
+`npm run build` does not fetch releases; it validates the committed data (`prebuild`).
 
 ### Output
 
@@ -63,6 +65,18 @@ npm run optimize-images
 ```
 
 Run it after adding a new setup, theme or plugin screenshot, then reference the `.webp` file in the matching `data/*.json` entry.
+
+## validate-data.js
+
+Checks every data file before a build: ids, required fields, controlled categories and plugin kinds, tag format, links, screenshot paths, orphan files, optimization hashes, the releases file, and the README statistics line.
+
+### Usage
+
+```bash
+npm run validate
+```
+
+It runs automatically before `npm run build` (`prebuild`) and in CI. It exits non-zero on the first invalid data set and lists every problem it found.
 
 ## generate-docs.js
 
