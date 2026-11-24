@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 121
+- **Total themes:** 122
 - **Official themes:** 21
-- **Community themes:** 100
-- **Dark themes:** 101
+- **Community themes:** 101
+- **Dark themes:** 102
 - **Light themes:** 20
 
 ## About these themes
@@ -1712,6 +1712,20 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `dark`, `nothing-os`, `red`
 
 **Install:** [View theme repository](https://github.com/mlive1992/omarchy-null-theme)
+
+---
+
+### 122. Rosendis
+
+**Category:** Dark Theme
+
+**Author:** mewset
+
+<img src="/public/themes/rosendis-1.webp" alt="Rosendis" width="450">
+
+**Tags:** `unofficial`, `dark`, `pink`, `pastel`
+
+**Install:** [View theme repository](https://github.com/mewset/omarchy-rosendis-theme)
 
 
 ---

@@ -1546,5 +1546,19 @@
       "nothing-os",
       "red"
     ]
+  },
+  {
+    "id": "122",
+    "name": "Rosendis",
+    "category": "Dark Theme",
+    "link": "https://github.com/mewset/omarchy-rosendis-theme",
+    "author": "mewset",
+    "screenshot": "themes/rosendis-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "pink",
+      "pastel"
+    ]
   }
 ]
