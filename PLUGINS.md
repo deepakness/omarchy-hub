@@ -6,8 +6,8 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 28
-- **Bar widgets:** 19
+- **Total plugins:** 29
+- **Bar widgets:** 20
 - **Overlays:** 4
 - **Panels:** 3
 - **Services:** 1
@@ -692,6 +692,30 @@ sudo pacman -S --needed tk portaudio wl-clipboard jq curl libnotify && omarchy p
 ```
 
 **Source:** [View plugin repository](https://github.com/sayed-qutob-work/kokoro-read-aloud)
+
+---
+
+### 29. T3 Live
+
+Live T3 Code agent threads in the bar: working, waiting, questions, approvals and limits, on this machine and linked machines.
+
+**Kind:** Bar widgets
+
+**Category:** Developer Tools
+
+**Author:** EhsanulHaqueSiam
+
+<img src="/public/plugins/t3-live-1.webp" alt="T3 Live" width="450">
+
+**Tags:** `ai`, `agents`, `t3code`, `quickshell`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/EhsanulHaqueSiam/omarchy-t3-live.git --enable
+```
+
+**Source:** [View plugin repository](https://github.com/EhsanulHaqueSiam/omarchy-t3-live)
 
 
 ---

@@ -446,5 +446,22 @@
       "accessibility",
       "ai"
     ]
+  },
+  {
+    "id": "29",
+    "name": "T3 Live",
+    "description": "Live T3 Code agent threads in the bar: working, waiting, questions, approvals and limits, on this machine and linked machines.",
+    "kind": "bar-widget",
+    "category": "Developer Tools",
+    "author": "EhsanulHaqueSiam",
+    "link": "https://github.com/EhsanulHaqueSiam/omarchy-t3-live",
+    "install": "omarchy plugin add https://github.com/EhsanulHaqueSiam/omarchy-t3-live.git --enable",
+    "screenshot": "plugins/t3-live-1.webp",
+    "tags": [
+      "ai",
+      "agents",
+      "t3code",
+      "quickshell"
+    ]
   }
 ]
