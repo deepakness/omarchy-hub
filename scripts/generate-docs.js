@@ -311,7 +311,7 @@ function generatePluginsMarkdown() {
     pluginsData.forEach(plugin => {
       kindStats[plugin.kind] = (kindStats[plugin.kind] || 0) + 1;
     });
-    const kindLabel = {
+    const kindPluralLabel = {
       'bar-widget': 'Bar widgets',
       'panel': 'Panels',
       'overlay': 'Overlays',
@@ -320,9 +320,18 @@ function generatePluginsMarkdown() {
       'bar': 'Bars',
       'suite': 'Shell suites'
     };
+    const kindSingularLabel = {
+      'bar-widget': 'Bar widget',
+      'panel': 'Panel',
+      'overlay': 'Overlay',
+      'menu': 'Menu',
+      'service': 'Service',
+      'bar': 'Bar',
+      'suite': 'Shell suite'
+    };
     const kindStatsLines = Object.keys(kindStats)
       .sort((a, b) => kindStats[b] - kindStats[a])
-      .map(kind => `- **${kindLabel[kind] || kind}:** ${kindStats[kind]}`)
+      .map(kind => `- **${kindPluralLabel[kind] || kind}:** ${kindStats[kind]}`)
       .join('\n');
 
     // Start building markdown content
@@ -357,7 +366,7 @@ Plugins run unsandboxed with your user permissions, so read the source before yo
       markdown += `${plugin.description}\n\n`;
 
       // Add kind and category
-      markdown += `**Kind:** ${kindLabel[plugin.kind] || plugin.kind}\n\n`;
+      markdown += `**Kind:** ${kindSingularLabel[plugin.kind] || plugin.kind}\n\n`;
       markdown += `**Category:** ${plugin.category}\n\n`;
 
       // Add author
@@ -479,8 +488,13 @@ function generateAllDocs() {
   }
 }
 
-// Run the script if called directly
-if (import.meta.url === `file://${process.argv[1]}`) {
+// Run the script if called directly. Comparing resolved paths also works when
+// the project path contains spaces or URL-encoded characters.
+const isDirectRun =
+  process.argv[1] &&
+  fileURLToPath(import.meta.url) === path.resolve(process.argv[1]);
+
+if (isDirectRun) {
   generateAllDocs();
 }
 

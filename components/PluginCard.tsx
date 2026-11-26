@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { Check, Copy, Globe } from 'lucide-react';
-import { getImageUrl, getImageSrcSet } from './imageUrl';
+import ScreenshotImage from './ScreenshotImage';
 import { tagLabelsFor } from './featured';
 
 // Display names for the plugin kinds declared in a plugin's manifest.json.
@@ -71,10 +71,6 @@ export default function PluginCard({
     };
   }, []);
 
-  // Plugin screenshots go through the same CDN as theme and setup images.
-  const imageSrc = screenshot ? getImageUrl(screenshot, 800) : null;
-  const imageSrcSet = screenshot ? getImageSrcSet(screenshot) : undefined;
-
   // Repo link text: drop the scheme so the line stays readable and short.
   const displayUrl = link.replace(/^https?:\/\//, '').replace(/\/$/, '');
 
@@ -96,21 +92,16 @@ export default function PluginCard({
 
   return (
     <div className="pixel-card overflow-hidden p-0 flex flex-col">
-      {imageSrc && (
+      {screenshot && (
         <a
           {...linkProps}
           aria-label={`${name} on GitHub`}
           className="block w-full aspect-video bg-secondary/40 border-b border-secondary overflow-hidden"
         >
-          {/* eslint-disable-next-line @next/next/no-img-element -- matches the plain <img> used by Card.tsx */}
-          <img
-            src={imageSrc}
-            srcSet={imageSrcSet}
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          <ScreenshotImage
+            screenshot={screenshot}
             alt={`${name} plugin screenshot`}
             className="w-full h-full object-contain"
-            loading="lazy"
-            decoding="async"
           />
         </a>
       )}

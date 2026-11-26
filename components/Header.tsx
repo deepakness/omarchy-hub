@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 const navItems = [
   { href: '/setups', label: 'Setups' },
@@ -13,13 +13,17 @@ const navItems = [
 
 const Header = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+  const mobileMenuButtonRef = useRef<HTMLButtonElement>(null);
   const pathname = usePathname();
 
-  // Escape closes the menu, matching normal disclosure behaviour.
+  // Escape closes the menu and restores focus to the toggle button.
   useEffect(() => {
     if (!isMobileMenuOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
-      if (event.key === 'Escape') setIsMobileMenuOpen(false);
+      if (event.key === 'Escape') {
+        setIsMobileMenuOpen(false);
+        mobileMenuButtonRef.current?.focus();
+      }
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
@@ -64,7 +68,7 @@ const Header = () => {
               href="https://buymeacoffee.com/deepakness"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="text-foreground hover:text-yellow transition-colors"
+              className="text-foreground hover:text-yellow-400 transition-colors"
               aria-label="Support on Buy Me a Coffee"
             >
               <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
@@ -74,7 +78,8 @@ const Header = () => {
           </nav>
 
           {/* Mobile menu button */}
-          <button 
+          <button
+            ref={mobileMenuButtonRef}
             type="button"
             className="md:hidden text-foreground hover:text-blue transition-colors"
             onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
@@ -123,7 +128,7 @@ const Header = () => {
               href="https://buymeacoffee.com/deepakness"
               target="_blank"
               rel="noopener noreferrer nofollow"
-              className="text-foreground hover:text-yellow transition-colors font-mono py-2 flex items-center gap-2"
+              className="text-foreground hover:text-yellow-400 transition-colors font-mono py-2 flex items-center gap-2"
               onClick={() => setIsMobileMenuOpen(false)}
               aria-label="Support on Buy Me a Coffee"
             >

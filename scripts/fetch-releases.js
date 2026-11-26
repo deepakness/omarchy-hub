@@ -35,10 +35,18 @@ async function fetchReleases() {
     const releases = parseReleasesFromHTML(html);
     const dataPath = path.join(__dirname, '..', 'data', 'releases.json');
 
-    // Do not wipe existing data if scraping returned nothing (HTML/path changes).
-    if (!releases.length) {
-      throw new Error('Parsed 0 releases from GitHub HTML; refusing to overwrite existing data');
+    let existingReleases = [];
+    if (fs.existsSync(dataPath)) {
+      try {
+        const parsedExisting = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+        if (Array.isArray(parsedExisting)) existingReleases = parsedExisting;
+      } catch {
+        // Ignore malformed existing file; fresh valid scrape will replace it.
+      }
     }
+
+    // Refuse empty or partial parses so GitHub HTML changes cannot corrupt committed data.
+    assertValidParsedReleases(releases, existingReleases);
     
     // Save to data file
     fs.writeFileSync(dataPath, JSON.stringify(releases, null, 2) + '\n');
@@ -89,12 +97,13 @@ function parseReleasesFromHTML(html) {
     dates.push(match[1]);
   }
   
-  // Identify latest: look for the tag that has the "Latest" success label nearby
+  // Identify latest: look for the tag that has the "Latest" success label
+  // within the same release entry (without crossing into the next article/tag).
   let latestTag = null;
   for (const tag of foundTags) {
     const escaped = tag.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
     const latestPattern = new RegExp(
-      `href="/(?:basecamp|omacom)/omarchy/releases/tag/${escaped}"[\\s\\S]{0,800}Label--success[\\s\\S]{0,80}Latest`,
+      `href="/(?:basecamp|omacom)/omarchy/releases/tag/${escaped}"(?:(?!</article>)[\\s\\S]){0,800}Label--success[\\s\\S]{0,80}Latest`,
       'i'
     );
     if (latestPattern.test(html)) {
@@ -246,6 +255,41 @@ function extractDescription(changelog) {
   return cut.trim() + '...';
 }
 
+const MIN_EXPECTED_RELEASES = 3;
+const SEMVER_TAG_REGEX = /^v\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?$/;
+
+/**
+ * Guards against empty or partial HTML scrapes overwriting good release data.
+ */
+function assertValidParsedReleases(releases, existingReleases = []) {
+  if (!Array.isArray(releases) || releases.length === 0) {
+    throw new Error('Parsed 0 releases from GitHub HTML; refusing to overwrite existing data');
+  }
+
+  if (existingReleases.length >= MIN_EXPECTED_RELEASES && releases.length < MIN_EXPECTED_RELEASES) {
+    throw new Error(
+      `Parsed only ${releases.length} release(s) (expected at least ${MIN_EXPECTED_RELEASES}); refusing to overwrite existing data`
+    );
+  }
+
+  const latestCount = releases.filter((release) => release.isLatest === true).length;
+  if (latestCount !== 1) {
+    throw new Error(`Expected exactly 1 latest release, got ${latestCount}`);
+  }
+
+  for (const release of releases) {
+    if (typeof release.tag !== 'string' || !SEMVER_TAG_REGEX.test(release.tag)) {
+      throw new Error(`Parsed invalid release tag "${release.tag}"`);
+    }
+  }
+
+  const existingHadDates = existingReleases.some((release) => Boolean(release.publishedAt));
+  const parsedHasDates = releases.some((release) => Boolean(release.publishedAt));
+  if (existingHadDates && !parsedHasDates) {
+    throw new Error('Parsed releases are missing all publishedAt dates; refusing to overwrite existing data');
+  }
+}
+
 // Run if called directly. Comparing resolved paths also works when the project
 // path contains spaces or URL-encoded characters.
 const isDirectRun =
@@ -261,4 +305,4 @@ if (isDirectRun) {
   });
 }
 
-export { fetchReleases, parseReleasesFromHTML, compareVersions };
+export { fetchReleases, parseReleasesFromHTML, compareVersions, assertValidParsedReleases };

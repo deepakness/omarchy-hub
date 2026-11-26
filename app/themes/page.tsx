@@ -32,7 +32,13 @@ export default function ThemesPage() {
           ]} />
           <h1 className="text-4xl font-bold text-green font-mono mb-4">{themesData.length} Themes</h1>
           <p className="text-foreground/80 text-lg">
-            Beautiful color schemes and themes shared by the community. Discover new visual styles and personalize your Omarchy desktop experience.
+            Beautiful color schemes and themes shared by the community. Discover new visual styles and personalize your Omarchy desktop experience.{' '}
+            <a
+              href="#how-to-use-themes"
+              className="text-blue hover:text-blue-hover transition-colors font-mono text-sm underline whitespace-nowrap"
+            >
+              How to use these themes ↓
+            </a>
           </p>
         </div>
 
@@ -62,7 +68,7 @@ export default function ThemesPage() {
         </div>
 
         {/* How to Use Themes */}
-        <div className="mt-16">
+        <div id="how-to-use-themes" className="mt-16 scroll-mt-8">
           <div className="pixel-card max-w-4xl mx-auto">
             <h3 className="text-2xl font-bold text-green font-mono mb-4">
               How to Use These Themes
@@ -71,19 +77,19 @@ export default function ThemesPage() {
               <div>
                 <h4 className="text-lg font-semibold text-blue font-mono mb-2">Select Theme</h4>
                 <p className="text-foreground/80 text-sm">
-                  Press <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Alt + Space</code> to open the Omarchy Menu, then go to <strong>Style → Theme</strong>
+                  Press <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Space</code> to open the Omarchy Menu, then go to <strong>Appearance → Theme</strong>
                 </p>
               </div>
               <div>
                 <h4 className="text-lg font-semibold text-blue font-mono mb-2">Quick Selector</h4>
                 <p className="text-foreground/80 text-sm">
-                  Or use <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Ctrl + Shift + Space</code> to jump directly to the theme selector
+                  Or use <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Ctrl + T</code> to jump directly to the theme selector
                 </p>
               </div>
               <div>
                 <h4 className="text-lg font-semibold text-blue font-mono mb-2">Background Rotation</h4>
                 <p className="text-foreground/80 text-sm">
-                  Most themes have multiple backgrounds. Press <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Ctrl + Space</code> to cycle through them
+                  Most themes have multiple backgrounds. Press <code className="bg-secondary px-2 py-1 rounded text-xs">Super + Ctrl + W</code> to pick between them
                 </p>
               </div>
               <div>

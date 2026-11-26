@@ -38,6 +38,9 @@ jobs:
       - name: Typecheck
         run: npx tsc --noEmit
 
+      - name: Test scripts
+        run: npm test
+
       - name: Validate data and images
         run: npm run validate
 

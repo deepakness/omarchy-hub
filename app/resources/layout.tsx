@@ -17,6 +17,7 @@ export const metadata: Metadata = {
     description: pageDescription,
     url: "/resources",
     type: "website",
+    siteName: "Omarchy Hub",
     images: [
       {
         url: "/omarchy-setups.png",

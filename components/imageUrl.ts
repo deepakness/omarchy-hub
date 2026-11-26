@@ -45,3 +45,20 @@ export function getImageSrcSet(
   if (!baseImageUrl(screenshot).startsWith(CDN_PREFIX)) return undefined;
   return widths.map((width) => `${getImageUrl(screenshot, width)} ${width}w`).join(", ");
 }
+
+// Local origin path for our own screenshots, used as an onError fallback when
+// i0.wp.com is unavailable or rate-limiting.
+export function getLocalImageFallback(screenshot: string): string | null {
+  if (screenshot.startsWith("http")) {
+    try {
+      const url = new URL(screenshot);
+      if (url.hostname === "omarchy.deepakness.com") {
+        return url.pathname;
+      }
+    } catch {
+      return null;
+    }
+    return null;
+  }
+  return screenshot.startsWith("/") ? screenshot : `/${screenshot}`;
+}

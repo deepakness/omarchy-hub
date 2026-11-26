@@ -10,6 +10,7 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
+    "test": "node --test scripts/*.test.js",
     "validate": "node scripts/validate-data.js",
     "check-docs": "node scripts/generate-docs.js && git diff --exit-code -- README.md SETUPS.md THEMES.md PLUGINS.md RESOURCES.md",
     "fetch-releases": "node scripts/fetch-releases.js",

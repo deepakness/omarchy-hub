@@ -1,5 +1,5 @@
 import { Smartphone } from 'lucide-react';
-import { getImageUrl, getImageSrcSet } from './imageUrl';
+import ScreenshotImage from './ScreenshotImage';
 import { tagLabelsFor } from './featured';
 
 interface CardProps {
@@ -39,8 +39,6 @@ export default function Card({
   const cardClasses = screenshot 
     ? "pixel-card block overflow-hidden p-0" 
     : "pixel-card block";
-  const imageSrc = screenshot ? getImageUrl(screenshot, 800) : undefined;
-  const imageSrcSet = screenshot ? getImageSrcSet(screenshot) : undefined;
 
   return (
     <CardWrapper {...cardProps} className={cardClasses}>
@@ -49,15 +47,10 @@ export default function Card({
         <div className={`w-full bg-secondary/50 border-b border-secondary relative overflow-hidden ${
           screenshotAspect === 'square' ? 'aspect-[1/1]' : 'h-64'
         }`}>
-          {/* eslint-disable-next-line @next/next/no-img-element -- screenshots are responsive WebP files served through the Photon CDN with srcset */}
-          <img
-            src={imageSrc}
-            srcSet={imageSrcSet}
-            sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+          <ScreenshotImage
+            screenshot={screenshot}
             alt={`${title} screenshot`}
             className="w-full h-full object-cover"
-            loading="lazy"
-            decoding="async"
           />
         </div>
       )}

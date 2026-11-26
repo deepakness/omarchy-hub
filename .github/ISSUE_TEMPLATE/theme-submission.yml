@@ -59,8 +59,8 @@ body:
   - type: input
     id: screenshot-url
     attributes:
-      label: Screenshot URL (Optional)
-      description: External URL to a high-quality screenshot showing your theme in action
+      label: Screenshot URL (Optional if uploading below)
+      description: Link to a high-quality screenshot showing your theme in action (we'll download and optimize it to WebP)
       placeholder: "https://example.com/theme-screenshot.jpg"
     validations:
       required: false
@@ -68,7 +68,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Screenshot**: You can either upload a screenshot directly to this issue or provide an external URL above. Please provide a high-quality screenshot showing your theme in action.
+        **Screenshot (Required)**: Please either upload a screenshot directly to this issue or provide an external URL above. Please provide a high-quality screenshot showing your theme in action.
 
   - type: checkboxes
     id: checklist

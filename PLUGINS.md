@@ -27,7 +27,7 @@ Plugins run unsandboxed with your user permissions, so read the source before yo
 
 Customizable IDE-like sidebars for managing files and referencing information while you work.
 
-**Kind:** Services
+**Kind:** Service
 
 **Category:** Developer Tools
 
@@ -51,7 +51,7 @@ omarchy plugin add https://github.com/data-goblin/fileblade.git --enable
 
 A storefront and manager to browse, install, enable, update and remove Omarchy plugins from inside the shell.
 
-**Kind:** Panels
+**Kind:** Panel
 
 **Category:** System
 
@@ -75,7 +75,7 @@ omarchy plugin add https://github.com/brianblakely/omarchy-plugins.git --enable
 
 Edit Hyprland's visual look and feel from a panel, with live preview.
 
-**Kind:** Panels
+**Kind:** Panel
 
 **Category:** Appearance
 
@@ -99,7 +99,7 @@ omarchy plugin add https://github.com/bobby-nicholas/omaland.git --enable
 
 A stacking, grouping replacement for Omarchy notifications, with inline reply, source icons and per-source snooze.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Desktop
 
@@ -123,7 +123,7 @@ omarchy plugin add https://github.com/omacom/omapager.git --enable
 
 Saves a monitor profile per setup and applies it automatically on hotplug, lid events and resume, with an editor for scale, HDR, brightness and rotation.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Hardware
 
@@ -147,7 +147,7 @@ omarchy plugin add https://github.com/crmne/omarchy-hyprmoncfg.git --enable
 
 Live NEXRAD weather radar on your desktop, built with Rust and Quickshell.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -171,7 +171,7 @@ omarchy plugin add https://github.com/wesleygrimes/omastorm.git --enable
 
 Turns the wallpaper into a live information desk for AI sessions, rate limits, repository health, Ollama controls and machine telemetry.
 
-**Kind:** Overlays
+**Kind:** Overlay
 
 **Category:** Desktop
 
@@ -195,7 +195,7 @@ omarchy plugin add https://github.com/nixfred/infomarchy.git --enable --yes
 
 Scheduled restic backups with a destination picker and a snapshot browser in the bar.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** System
 
@@ -219,7 +219,7 @@ omarchy plugin add https://github.com/jankeesvw/omarchy-time-machine.git --enabl
 
 Control the Mihomo (Clash.Meta) proxy core from the bar: node selection with delay tests, TUN toggling and subscription switching.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -243,7 +243,7 @@ omarchy plugin add https://github.com/huacnlee/omarchy-mihoro.git --enable
 
 Lock screen designs with a picker to preview and switch between them, plus a designer for building your own.
 
-**Kind:** Overlays
+**Kind:** Overlay
 
 **Category:** Appearance
 
@@ -267,7 +267,7 @@ omarchy plugin add https://github.com/SirJul1337/omarchy-lock-explorer.git --ena
 
 AirPods in the bar: per-bud and case battery, listening mode, adaptive noise level and one-bud ANC.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Hardware
 
@@ -291,7 +291,7 @@ omarchy plugin add https://github.com/thisisgm/omarchy-pods --enable
 
 Spotify in the shell with a mini player and keyboard shortcuts. About 60 MB of RAM instead of the desktop client's 950 MB.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -315,7 +315,7 @@ omarchy plugin add https://github.com/stappmus/Omarchy-Spotify.git --enable
 
 Read, triage and reply to Gmail, HEY, JMAP and IMAP mail in a native window, with several accounts at once.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Productivity
 
@@ -339,7 +339,7 @@ omarchy plugin add https://github.com/huacnlee/omamail.git --enable
 
 Live Claude, Codex, GLM and OpenRouter plan usage and balances in the panel, with reset countdowns and provider tabs.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -363,7 +363,7 @@ omarchy pkg aur add ai-usagebar-bin && omarchy plugin add https://github.com/aki
 
 A marine radar for Omarchy. Put a name to the boats on your horizon, with a little robot keeping watch.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -387,7 +387,7 @@ omarchy plugin add https://github.com/simoz/omarchy-vessel.git --enable
 
 Shows the focused window title and application icon in the bar, with adjustable icon saturation.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -411,7 +411,7 @@ omarchy plugin add https://github.com/crmne/omarchy-active-window.git --enable -
 
 Searches files and folders from an overlay with actions to open, copy, share, or move results to the Trash.
 
-**Kind:** Overlays
+**Kind:** Overlay
 
 **Category:** Productivity
 
@@ -435,7 +435,7 @@ omarchy plugin add https://github.com/crmne/omarchy-files.git --enable --yes
 
 Displays lyrics for the current media player track and highlights each line as the song plays.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -459,7 +459,7 @@ omarchy plugin add https://github.com/crmne/omarchy-lyrics.git --enable --yes
 
 Controls MOZA racing hardware through native Boxflat settings and telemetry-driven rev lights.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Hardware
 
@@ -483,7 +483,7 @@ omarchy plugin add https://github.com/crmne/omarchy-moza.git --enable
 
 Shows album art, track details, and playback controls for MPRIS media players in the bar.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -507,7 +507,7 @@ omarchy plugin add https://github.com/crmne/omarchy-mpris.git --enable --yes
 
 Omarchy's stock clock and calendar with HEY, Google Calendar and .ics events layered in, plus quick add, reminders and HEY time tracking.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Productivity
 
@@ -531,7 +531,7 @@ omarchy plugin add https://github.com/crmne/omarchy-calendar.git --enable
 
 Monitors CPU, GPU, memory, disks, network, temperatures, fans, and battery with bar graphs and detailed panels.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** System
 
@@ -555,7 +555,7 @@ omarchy plugin add https://github.com/crmne/omastats.git --enable
 
 Brings Todoist tasks, Quick Add, editing, and drag-to-reorder into the Omarchy bar.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Productivity
 
@@ -579,7 +579,7 @@ omarchy plugin add https://github.com/crmne/omatasks.git --enable
 
 Finds guitar tabs for the current media player track, with auto-scroll, version switching, and text sizing.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Widgets
 
@@ -603,7 +603,7 @@ omarchy plugin add https://github.com/crmne/omarchy-ultimate-guitar.git --enable
 
 Keyboard-first Telegram and WhatsApp client in one window inside omarchy-shell, with messages stored locally.
 
-**Kind:** Panels
+**Kind:** Panel
 
 **Category:** Productivity
 
@@ -627,7 +627,7 @@ omarchy plugin add https://github.com/timlittle/omamessenger --enable
 
 Floating island bar that replaces the default Omarchy bar: a clock at rest, one status line on hover and one panel at a time.
 
-**Kind:** Bars
+**Kind:** Bar
 
 **Category:** Desktop
 
@@ -651,7 +651,7 @@ omarchy plugin add https://github.com/Esegnorelli/omarchy-ilha.git --enable
 
 Spotlight-style command bar for launching apps, switching windows, searching files, calculations, currency and unit conversions, emoji and custom keyword commands.
 
-**Kind:** Overlays
+**Kind:** Overlay
 
 **Category:** Productivity
 
@@ -675,7 +675,7 @@ omarchy plugin add https://github.com/Saikomantisu/omarchy-commandbar --enable
 
 Reads selected text aloud with a local Kokoro TTS voice on Ctrl+Alt+R; the bar widget sets it up, switches between GPU, CPU and off, and shows the sentence being read.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Productivity
 
@@ -699,7 +699,7 @@ sudo pacman -S --needed tk portaudio wl-clipboard jq curl libnotify && omarchy p
 
 Live T3 Code agent threads in the bar: working, waiting, questions, approvals and limits, on this machine and linked machines.
 
-**Kind:** Bar widgets
+**Kind:** Bar widget
 
 **Category:** Developer Tools
 

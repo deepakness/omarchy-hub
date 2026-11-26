@@ -25,6 +25,7 @@ export const metadata: Metadata = {
       },
     ],
     type: "website",
+    siteName: "Omarchy Hub",
   },
   twitter: {
     card: "summary_large_image",

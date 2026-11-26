@@ -79,7 +79,7 @@ You can contribute by adding new content to any of these categories:
 **Screenshot Requirements:**
 - Show the theme in action (desktop, terminal, etc.)
 - High quality and representative of the theme
-- Can be hosted on GitHub or external CDN
+- Stored locally in `public/themes/<slug>-1.webp` for direct PRs (for GitHub issues, you can upload an image or provide a URL and we'll download and optimize it)
 
 **Data Structure:**
 ```json
@@ -105,7 +105,7 @@ You can contribute by adding new content to any of these categories:
 - Author (GitHub username)
 - Link to the public plugin repository
 - Install command
-- Screenshot (optional, but a plugin without one gets a text-only card)
+- Screenshot (required; stored locally in `public/plugins/<slug>-1.webp` for direct PRs, or uploaded/linked in a GitHub issue)
 - Relevant tags
 
 **Requirements:**

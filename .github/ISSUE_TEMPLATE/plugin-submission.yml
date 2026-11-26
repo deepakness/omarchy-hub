@@ -99,8 +99,8 @@ body:
   - type: input
     id: screenshot-url
     attributes:
-      label: Screenshot URL (Optional)
-      description: External URL to a screenshot showing the plugin in action
+      label: Screenshot URL (Optional if uploading below)
+      description: Link to a screenshot showing the plugin in action (we'll download and optimize it to WebP)
       placeholder: "https://example.com/plugin-screenshot.png"
     validations:
       required: false
@@ -108,7 +108,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        **Screenshot**: You can either upload a screenshot directly to this issue or provide an external URL above. Desktop screenshots work best; portrait screenshots are fine too.
+        **Screenshot (Required)**: Please either upload a screenshot directly to this issue or provide an external URL above. Desktop screenshots work best; portrait screenshots are fine too.
 
   - type: checkboxes
     id: checklist
@@ -121,6 +121,8 @@ body:
         - label: The repository is public and includes a valid manifest.json
           required: true
         - label: The install command has been tested and works
+          required: true
+        - label: I will provide a screenshot showing the plugin in action (either by upload or URL)
           required: true
         - label: I have permission to share this content
           required: true

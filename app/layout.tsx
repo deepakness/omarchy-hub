@@ -125,7 +125,7 @@ export default function RootLayout({
                   href="https://buymeacoffee.com/deepakness"
                   target="_blank"
                   rel="noopener noreferrer nofollow"
-                  className="inline-flex items-center gap-2 text-foreground/60 hover:text-yellow transition-colors font-mono"
+                  className="inline-flex items-center gap-2 text-foreground/60 hover:text-yellow-400 transition-colors font-mono"
                 >
                   Support
                 </a>
