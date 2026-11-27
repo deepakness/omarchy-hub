@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 122
+- **Total themes:** 123
 - **Official themes:** 21
-- **Community themes:** 101
-- **Dark themes:** 102
+- **Community themes:** 102
+- **Dark themes:** 103
 - **Light themes:** 20
 
 ## About these themes
@@ -1746,6 +1746,20 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `dark`, `pink`, `pastel`
 
 **Install:** [View theme repository](https://github.com/mewset/omarchy-rosendis-theme)
+
+---
+
+### 123. Bushkill
+
+**Category:** Dark Theme
+
+**Author:** JohnnyCopenhaver
+
+<img src="/public/themes/bushkill-1.webp" alt="Bushkill" width="450">
+
+**Tags:** `unofficial`, `dark`, `earthy`, `green`
+
+**Install:** [View theme repository](https://github.com/JohnnyCopenhaver/omarchy-bushkill-theme)
 
 
 ---

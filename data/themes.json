@@ -1560,5 +1560,19 @@
       "pink",
       "pastel"
     ]
+  },
+  {
+    "id": "123",
+    "name": "Bushkill",
+    "category": "Dark Theme",
+    "link": "https://github.com/JohnnyCopenhaver/omarchy-bushkill-theme",
+    "author": "JohnnyCopenhaver",
+    "screenshot": "themes/bushkill-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "earthy",
+      "green"
+    ]
   }
 ]
