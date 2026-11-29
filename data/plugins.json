@@ -463,5 +463,22 @@
       "t3code",
       "quickshell"
     ]
+  },
+  {
+    "id": "30",
+    "name": "Vitruvian",
+    "description": "Wearable, lab and tape measurements in one local index, measured against the ideal male body for your height, with a training plan your own AI agent writes.",
+    "kind": "bar-widget",
+    "category": "Productivity",
+    "author": "nathankramm",
+    "link": "https://github.com/nathankramm/omarchy-vitruvian-health",
+    "install": "omarchy plugin add https://github.com/nathankramm/omarchy-vitruvian-health --enable",
+    "screenshot": "plugins/vitruvian-1.webp",
+    "tags": [
+      "health",
+      "fitness",
+      "ai",
+      "bar"
+    ]
   }
 ]

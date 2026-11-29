@@ -6,8 +6,8 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 29
-- **Bar widgets:** 20
+- **Total plugins:** 30
+- **Bar widgets:** 21
 - **Overlays:** 4
 - **Panels:** 3
 - **Services:** 1
@@ -716,6 +716,30 @@ omarchy plugin add https://github.com/EhsanulHaqueSiam/omarchy-t3-live.git --ena
 ```
 
 **Source:** [View plugin repository](https://github.com/EhsanulHaqueSiam/omarchy-t3-live)
+
+---
+
+### 30. Vitruvian
+
+Wearable, lab and tape measurements in one local index, measured against the ideal male body for your height, with a training plan your own AI agent writes.
+
+**Kind:** Bar widget
+
+**Category:** Productivity
+
+**Author:** nathankramm
+
+<img src="/public/plugins/vitruvian-1.webp" alt="Vitruvian" width="450">
+
+**Tags:** `health`, `fitness`, `ai`, `bar`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/nathankramm/omarchy-vitruvian-health --enable
+```
+
+**Source:** [View plugin repository](https://github.com/nathankramm/omarchy-vitruvian-health)
 
 
 ---
