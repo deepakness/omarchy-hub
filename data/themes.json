@@ -1574,5 +1574,20 @@
       "earthy",
       "green"
     ]
+  },
+  {
+    "id": "124",
+    "name": "Graphite Glass",
+    "category": "Dark Theme",
+    "description": "Frosted graphite glass over soft aurora wallpapers, with translucent blurred surfaces and high-contrast text.",
+    "link": "https://github.com/Kashif-Kamran/omarchy-graphite-glass-theme",
+    "author": "Kashif-Kamran",
+    "screenshot": "themes/graphite-glass-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "glass",
+      "blue"
+    ]
   }
 ]

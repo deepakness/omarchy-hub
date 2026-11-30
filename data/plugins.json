@@ -480,5 +480,22 @@
       "ai",
       "bar"
     ]
+  },
+  {
+    "id": "31",
+    "name": "Notch",
+    "description": "Dynamic-Island style bar: a notch that unfolds into the launcher, menus and a control centre, shows notification banners and the OSD, plus a SUPER+A side panel with device batteries, system stats and grouped notification history.",
+    "kind": "bar",
+    "category": "Desktop",
+    "author": "Kashif-Kamran",
+    "link": "https://github.com/Kashif-Kamran/omarchy-notch",
+    "install": "omarchy plugin add https://github.com/Kashif-Kamran/omarchy-notch-notifications --yes && omarchy plugin add https://github.com/Kashif-Kamran/omarchy-notch --yes && bash ~/.config/omarchy/plugins/kashif.notch/install.sh",
+    "screenshot": "plugins/notch-1.webp",
+    "tags": [
+      "bar",
+      "notifications",
+      "quickshell",
+      "glass"
+    ]
   }
 ]

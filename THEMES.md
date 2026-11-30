@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 123
+- **Total themes:** 124
 - **Official themes:** 21
-- **Community themes:** 102
-- **Dark themes:** 103
+- **Community themes:** 103
+- **Dark themes:** 104
 - **Light themes:** 20
 
 ## About these themes
@@ -1760,6 +1760,22 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `dark`, `earthy`, `green`
 
 **Install:** [View theme repository](https://github.com/JohnnyCopenhaver/omarchy-bushkill-theme)
+
+---
+
+### 124. Graphite Glass
+
+**Category:** Dark Theme
+
+**Description:** Frosted graphite glass over soft aurora wallpapers, with translucent blurred surfaces and high-contrast text.
+
+**Author:** Kashif-Kamran
+
+<img src="/public/themes/graphite-glass-1.webp" alt="Graphite Glass" width="450">
+
+**Tags:** `unofficial`, `dark`, `glass`, `blue`
+
+**Install:** [View theme repository](https://github.com/Kashif-Kamran/omarchy-graphite-glass-theme)
 
 
 ---

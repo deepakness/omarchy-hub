@@ -6,12 +6,12 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 30
+- **Total plugins:** 31
 - **Bar widgets:** 21
 - **Overlays:** 4
 - **Panels:** 3
+- **Bars:** 2
 - **Services:** 1
-- **Bars:** 1
 
 ## About these plugins
 
@@ -740,6 +740,30 @@ omarchy plugin add https://github.com/nathankramm/omarchy-vitruvian-health --ena
 ```
 
 **Source:** [View plugin repository](https://github.com/nathankramm/omarchy-vitruvian-health)
+
+---
+
+### 31. Notch
+
+Dynamic-Island style bar: a notch that unfolds into the launcher, menus and a control centre, shows notification banners and the OSD, plus a SUPER+A side panel with device batteries, system stats and grouped notification history.
+
+**Kind:** Bar
+
+**Category:** Desktop
+
+**Author:** Kashif-Kamran
+
+<img src="/public/plugins/notch-1.webp" alt="Notch" width="450">
+
+**Tags:** `bar`, `notifications`, `quickshell`, `glass`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/Kashif-Kamran/omarchy-notch-notifications --yes && omarchy plugin add https://github.com/Kashif-Kamran/omarchy-notch --yes && bash ~/.config/omarchy/plugins/kashif.notch/install.sh
+```
+
+**Source:** [View plugin repository](https://github.com/Kashif-Kamran/omarchy-notch)
 
 
 ---
