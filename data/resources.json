@@ -234,5 +234,19 @@
       "beginner",
       "snapshots"
     ]
+  },
+  {
+    "id": "21",
+    "name": "omarchy-n00b",
+    "description": "A switchable beginner mode for Omarchy with floating windows, title bars, a dock, Mac-style shortcuts, a settings and app-store GUI, a Claude/Codex assistant, NDI screen sending and LocalSend file sharing.",
+    "category": "Tool",
+    "link": "https://github.com/gsalami/omarchy-n00b",
+    "author": "gsalami",
+    "tags": [
+      "beginner",
+      "mouse",
+      "mac-shortcuts",
+      "ndi"
+    ]
   }
 ]

@@ -222,6 +222,18 @@ A step-by-step Omarchy 4.5 guide covering the USB drive, BIOS, disk encryption, 
 
 **Link:** [View resource](https://www.starryhope.com/linux/omarchy-tutorial/)
 
+---
+
+### 21. omarchy-n00b
+
+A switchable beginner mode for Omarchy with floating windows, title bars, a dock, Mac-style shortcuts, a settings and app-store GUI, a Claude/Codex assistant, NDI screen sending and LocalSend file sharing.
+
+**Category:** Tool
+
+**Author:** gsalami
+
+**Link:** [View resource](https://github.com/gsalami/omarchy-n00b)
+
 
 ---
 
