@@ -6,12 +6,12 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 31
+- **Total plugins:** 33
 - **Bar widgets:** 21
 - **Overlays:** 4
+- **Services:** 3
 - **Panels:** 3
 - **Bars:** 2
-- **Services:** 1
 
 ## About these plugins
 
@@ -764,6 +764,54 @@ omarchy plugin add https://github.com/Kashif-Kamran/omarchy-notch-notifications 
 ```
 
 **Source:** [View plugin repository](https://github.com/Kashif-Kamran/omarchy-notch)
+
+---
+
+### 32. Stayin' Alive
+
+Apps you keep never die: closing their window hides it, so they keep running and their notifications keep arriving.
+
+**Kind:** Service
+
+**Category:** Productivity
+
+**Author:** ja-818
+
+<img src="/public/plugins/stayin-alive-1.webp" alt="Stayin' Alive" width="450">
+
+**Tags:** `notifications`, `background`, `tray`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/ja-818/omarchy-stayin-alive --enable
+```
+
+**Source:** [View plugin repository](https://github.com/ja-818/omarchy-stayin-alive)
+
+---
+
+### 33. Primal
+
+One workspace, one app at a time: an app's key brings its window to the front, filling the screen, with nothing behind it. A layout for Super + L.
+
+**Kind:** Service
+
+**Category:** Desktop
+
+**Author:** ja-818
+
+<img src="/public/plugins/primal-1.webp" alt="Primal" width="450">
+
+**Tags:** `layout`, `workspaces`, `hyprland`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/ja-818/omarchy-primal --enable
+```
+
+**Source:** [View plugin repository](https://github.com/ja-818/omarchy-primal)
 
 
 ---

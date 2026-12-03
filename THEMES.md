@@ -6,10 +6,10 @@ Welcome to the comprehensive collection of Omarchy themes! This page showcases a
 
 ## Statistics
 
-- **Total themes:** 124
+- **Total themes:** 125
 - **Official themes:** 21
-- **Community themes:** 103
-- **Dark themes:** 104
+- **Community themes:** 104
+- **Dark themes:** 105
 - **Light themes:** 20
 
 ## About these themes
@@ -1776,6 +1776,20 @@ These themes represent the diverse visual styles available for Omarchy Linux, in
 **Tags:** `unofficial`, `dark`, `glass`, `blue`
 
 **Install:** [View theme repository](https://github.com/Kashif-Kamran/omarchy-graphite-glass-theme)
+
+---
+
+### 125. Kokirish
+
+**Category:** Dark Theme
+
+**Author:** ja-818
+
+<img src="/public/themes/kokirish-1.webp" alt="Kokirish" width="450">
+
+**Tags:** `unofficial`, `dark`, `green`, `gold`
+
+**Install:** [View theme repository](https://github.com/ja-818/omarchy-kokirish-theme)
 
 
 ---

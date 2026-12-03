@@ -1,7 +1,7 @@
 # Omarchy Hub
 
 A community-driven website for collecting and sharing themes, setups, plugins, resources, and links for [Omarchy](https://omarchy.org) - the beautiful, fun & agentic Linux distribution by DHH, built on Arch + Hyprland. <!--STATS:START-->
-Currently, omarchy-hub showcases **114 workstation setups**, **124 beautiful themes**, **19 useful resources**, **31 shell plugins** and more from the community.
+Currently, omarchy-hub showcases **114 workstation setups**, **125 beautiful themes**, **19 useful resources**, **33 shell plugins** and more from the community.
 <!--STATS:END-->
 
 🌐 **Live website**: [omarchy.deepakness.com](https://omarchy.deepakness.com)  

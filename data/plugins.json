@@ -497,5 +497,37 @@
       "quickshell",
       "glass"
     ]
+  },
+  {
+    "id": "32",
+    "name": "Stayin' Alive",
+    "description": "Apps you keep never die: closing their window hides it, so they keep running and their notifications keep arriving.",
+    "kind": "service",
+    "category": "Productivity",
+    "author": "ja-818",
+    "link": "https://github.com/ja-818/omarchy-stayin-alive",
+    "install": "omarchy plugin add https://github.com/ja-818/omarchy-stayin-alive --enable",
+    "screenshot": "plugins/stayin-alive-1.webp",
+    "tags": [
+      "notifications",
+      "background",
+      "tray"
+    ]
+  },
+  {
+    "id": "33",
+    "name": "Primal",
+    "description": "One workspace, one app at a time: an app's key brings its window to the front, filling the screen, with nothing behind it. A layout for Super + L.",
+    "kind": "service",
+    "category": "Desktop",
+    "author": "ja-818",
+    "link": "https://github.com/ja-818/omarchy-primal",
+    "install": "omarchy plugin add https://github.com/ja-818/omarchy-primal --enable",
+    "screenshot": "plugins/primal-1.webp",
+    "tags": [
+      "layout",
+      "workspaces",
+      "hyprland"
+    ]
   }
 ]

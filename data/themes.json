@@ -1589,5 +1589,19 @@
       "glass",
       "blue"
     ]
+  },
+  {
+    "id": "125",
+    "name": "Kokirish",
+    "category": "Dark Theme",
+    "link": "https://github.com/ja-818/omarchy-kokirish-theme",
+    "author": "ja-818",
+    "screenshot": "themes/kokirish-1.webp",
+    "tags": [
+      "unofficial",
+      "dark",
+      "green",
+      "gold"
+    ]
   }
 ]
