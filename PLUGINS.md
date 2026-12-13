@@ -6,10 +6,10 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 33
-- **Bar widgets:** 21
+- **Total plugins:** 35
+- **Bar widgets:** 22
+- **Services:** 4
 - **Overlays:** 4
-- **Services:** 3
 - **Panels:** 3
 - **Bars:** 2
 
@@ -812,6 +812,54 @@ omarchy plugin add https://github.com/ja-818/omarchy-primal --enable
 ```
 
 **Source:** [View plugin repository](https://github.com/ja-818/omarchy-primal)
+
+---
+
+### 34. Omadrift
+
+A desktop background that drifts slowly across the Roman Space Telescope's 1.3-gigapixel image of the Gum 31 nebula, with stars moving by their approximate distances.
+
+**Kind:** Service
+
+**Category:** Appearance
+
+**Author:** mr-bad-look
+
+<img src="/public/plugins/omadrift-1.webp" alt="Omadrift" width="450">
+
+**Tags:** `wallpaper`, `background`, `hyprland`, `quickshell`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/mr-bad-look/omadrift --enable && ~/.config/omarchy/plugins/mr-bad-look.omadrift/setup
+```
+
+**Source:** [View plugin repository](https://github.com/mr-bad-look/omadrift)
+
+---
+
+### 35. Worldpoint
+
+Screen time that separates your active time from your AI agent's, plus exact free disk space with a forecast and safe cleanup, in one bar icon.
+
+**Kind:** Bar widget
+
+**Category:** Productivity
+
+**Author:** nathankramm
+
+<img src="/public/plugins/worldpoint-1.webp" alt="Worldpoint" width="450">
+
+**Tags:** `screen-time`, `disk-space`, `ai`, `agents`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/nathankramm/omarchy-worldpoint --enable
+```
+
+**Source:** [View plugin repository](https://github.com/nathankramm/omarchy-worldpoint)
 
 
 ---

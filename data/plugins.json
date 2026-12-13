@@ -529,5 +529,39 @@
       "workspaces",
       "hyprland"
     ]
+  },
+  {
+    "id": "34",
+    "name": "Omadrift",
+    "description": "A desktop background that drifts slowly across the Roman Space Telescope's 1.3-gigapixel image of the Gum 31 nebula, with stars moving by their approximate distances.",
+    "kind": "service",
+    "category": "Appearance",
+    "author": "mr-bad-look",
+    "link": "https://github.com/mr-bad-look/omadrift",
+    "install": "omarchy plugin add https://github.com/mr-bad-look/omadrift --enable && ~/.config/omarchy/plugins/mr-bad-look.omadrift/setup",
+    "screenshot": "plugins/omadrift-1.webp",
+    "tags": [
+      "wallpaper",
+      "background",
+      "hyprland",
+      "quickshell"
+    ]
+  },
+  {
+    "id": "35",
+    "name": "Worldpoint",
+    "description": "Screen time that separates your active time from your AI agent's, plus exact free disk space with a forecast and safe cleanup, in one bar icon.",
+    "kind": "bar-widget",
+    "category": "Productivity",
+    "author": "nathankramm",
+    "link": "https://github.com/nathankramm/omarchy-worldpoint",
+    "install": "omarchy plugin add https://github.com/nathankramm/omarchy-worldpoint --enable",
+    "screenshot": "plugins/worldpoint-1.webp",
+    "tags": [
+      "screen-time",
+      "disk-space",
+      "ai",
+      "agents"
+    ]
   }
 ]
