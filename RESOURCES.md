@@ -234,6 +234,18 @@ A switchable beginner mode for Omarchy with floating windows, title bars, a dock
 
 **Link:** [View resource](https://github.com/gsalami/omarchy-n00b)
 
+---
+
+### 22. Tomatask
+
+A keyboard-first month calendar, dated to-do list and pomodoro timer in one Qt window that follows the Omarchy theme and adds a bar widget.
+
+**Category:** Application
+
+**Author:** Miłosz Polinceusz
+
+**Link:** [View resource](https://github.com/neeflez/tomatask)
+
 
 ---
 

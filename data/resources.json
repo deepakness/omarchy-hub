@@ -248,5 +248,19 @@
       "mac-shortcuts",
       "ndi"
     ]
+  },
+  {
+    "id": "22",
+    "name": "Tomatask",
+    "description": "A keyboard-first month calendar, dated to-do list and pomodoro timer in one Qt window that follows the Omarchy theme and adds a bar widget.",
+    "category": "Application",
+    "link": "https://github.com/neeflez/tomatask",
+    "author": "Miłosz Polinceusz",
+    "tags": [
+      "productivity",
+      "pomodoro",
+      "todo",
+      "calendar"
+    ]
   }
 ]
