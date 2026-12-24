@@ -6,8 +6,8 @@ Welcome to the collection of Omarchy plugins! This page showcases hand-picked sh
 
 ## Statistics
 
-- **Total plugins:** 35
-- **Bar widgets:** 22
+- **Total plugins:** 37
+- **Bar widgets:** 24
 - **Services:** 4
 - **Overlays:** 4
 - **Panels:** 3
@@ -860,6 +860,54 @@ omarchy plugin add https://github.com/nathankramm/omarchy-worldpoint --enable
 ```
 
 **Source:** [View plugin repository](https://github.com/nathankramm/omarchy-worldpoint)
+
+---
+
+### 36. Stonks
+
+A stock ticker in the bar with a click-through watchlist and charts, including pre-market, after-hours and overnight trades for US stocks.
+
+**Kind:** Bar widget
+
+**Category:** Widgets
+
+**Author:** gmchande
+
+<img src="/public/plugins/stonks-1.webp" alt="Stonks" width="450">
+
+**Tags:** `stocks`, `watchlist`, `finance`, `charts`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/gmchande/omarchy-stonks.git --enable
+```
+
+**Source:** [View plugin repository](https://github.com/gmchande/omarchy-stonks)
+
+---
+
+### 37. GitHub Watch
+
+Counts of PRs opened, PRs merged and issues opened for the GitHub repos and people you watch, in a bar panel.
+
+**Kind:** Bar widget
+
+**Category:** Developer Tools
+
+**Author:** aeron-gh
+
+<img src="/public/plugins/github-watch-1.webp" alt="GitHub Watch" width="450">
+
+**Tags:** `github`, `pull-requests`, `issues`
+
+**Install:**
+
+```bash
+omarchy plugin add https://github.com/aeron-playground/omarchy-github-watch --enable
+```
+
+**Source:** [View plugin repository](https://github.com/aeron-playground/omarchy-github-watch)
 
 
 ---

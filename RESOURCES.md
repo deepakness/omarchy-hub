@@ -246,6 +246,18 @@ A keyboard-first month calendar, dated to-do list and pomodoro timer in one Qt w
 
 **Link:** [View resource](https://github.com/neeflez/tomatask)
 
+---
+
+### 23. Adw-DING
+
+Desktop icons and floating web widgets for Hyprland that can be shown, hidden, raised or lowered with hotkeys, with an optional helper to follow the Omarchy theme.
+
+**Category:** Application
+
+**Author:** Sundeep Mediratta
+
+**Link:** [View resource](https://gitlab.com/smedius/desktop-icons-ng)
+
 
 ---
 

@@ -563,5 +563,38 @@
       "ai",
       "agents"
     ]
+  },
+  {
+    "id": "36",
+    "name": "Stonks",
+    "description": "A stock ticker in the bar with a click-through watchlist and charts, including pre-market, after-hours and overnight trades for US stocks.",
+    "kind": "bar-widget",
+    "category": "Widgets",
+    "author": "gmchande",
+    "link": "https://github.com/gmchande/omarchy-stonks",
+    "install": "omarchy plugin add https://github.com/gmchande/omarchy-stonks.git --enable",
+    "screenshot": "plugins/stonks-1.webp",
+    "tags": [
+      "stocks",
+      "watchlist",
+      "finance",
+      "charts"
+    ]
+  },
+  {
+    "id": "37",
+    "name": "GitHub Watch",
+    "description": "Counts of PRs opened, PRs merged and issues opened for the GitHub repos and people you watch, in a bar panel.",
+    "kind": "bar-widget",
+    "category": "Developer Tools",
+    "author": "aeron-gh",
+    "link": "https://github.com/aeron-playground/omarchy-github-watch",
+    "install": "omarchy plugin add https://github.com/aeron-playground/omarchy-github-watch --enable",
+    "screenshot": "plugins/github-watch-1.webp",
+    "tags": [
+      "github",
+      "pull-requests",
+      "issues"
+    ]
   }
 ]

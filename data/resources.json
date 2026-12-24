@@ -72,8 +72,7 @@
       "community",
       "hacker-news"
     ]
-  }
-  ,
+  },
   {
     "id": "7",
     "name": "Omarchy on MacBooks via Asahi",
@@ -261,6 +260,20 @@
       "pomodoro",
       "todo",
       "calendar"
+    ]
+  },
+  {
+    "id": "23",
+    "name": "Adw-DING",
+    "description": "Desktop icons and floating web widgets for Hyprland that can be shown, hidden, raised or lowered with hotkeys, with an optional helper to follow the Omarchy theme.",
+    "category": "Application",
+    "link": "https://gitlab.com/smedius/desktop-icons-ng",
+    "author": "Sundeep Mediratta",
+    "tags": [
+      "desktop-icons",
+      "widgets",
+      "hyprland",
+      "aur"
     ]
   }
 ]
