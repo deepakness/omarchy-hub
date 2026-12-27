@@ -865,7 +865,7 @@ omarchy plugin add https://github.com/nathankramm/omarchy-worldpoint --enable
 
 ### 36. Stonks
 
-A stock ticker in the bar with a click-through watchlist and charts, including pre-market, after-hours and overnight trades for US stocks.
+A stock ticker and watchlist for markets around the world, with interactive charts, ETFs, futures, crypto and overnight US stock prices.
 
 **Kind:** Bar widget
 
